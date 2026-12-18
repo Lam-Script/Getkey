@@ -40,7 +40,7 @@ h1{
 .st-pill.active{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.48);color:#38bdf8}
 .st-pill.done{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35);color:#34d399}
 .card{
-  background:rgba(10,18,36,.8);border:1px solid rgba(56,189,248,.25);border-radius:22px;
+  background:rgba(10,18,36,.82);border:1px solid rgba(56,189,248,.25);border-radius:22px;
   padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.6);backdrop-filter:blur(18px)
 }
 .step-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -85,23 +85,36 @@ h1{
   cursor:pointer;white-space:nowrap;flex-shrink:0;background:linear-gradient(110deg,#0284c7,#38bdf8)
 }
 .t-btn.partner{background:linear-gradient(110deg,#6366f1,#8b5cf6)}
+.t-btn.partner2{background:linear-gradient(110deg,#0ea5e9,#14b8a6)}
 .t-btn.discord{background:linear-gradient(110deg,#4752c4,#5865f2)}
 .t-btn.done{background:#10b981}
-.t-btn:disabled{opacity:.7;cursor:not-allowed}
+.t-btn:disabled{opacity:.72;cursor:not-allowed}
 .v-card{
   padding:13px 14px;border-radius:13px;background:rgba(15,23,42,.74);
-  border:1px solid rgba(148,163,184,.2);margin-bottom:10px
+  border:1px solid rgba(148,163,184,.2);margin-bottom:10px;transition:.2s
 }
-.v-card.locked{opacity:.48}
+.v-card.locked{opacity:.45}
 .v-card.done{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.09);opacity:1}
-.v-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:9px}
-.chk-row{
-  display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;
-  background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.24);cursor:pointer
+.v-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:10px}
+.v-btn{
+  width:100%;border:1px solid rgba(56,189,248,.4);border-radius:10px;padding:11px 14px;
+  background:rgba(30,41,59,.8);color:#e2e8f0;font-size:12.5px;font-weight:800;
+  cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px
 }
-.chk-row input{width:19px;height:19px;accent-color:#10b981;cursor:pointer}
-.chk-row input:disabled{cursor:not-allowed}
-.chk-row span{font-size:12.5px;font-weight:700;color:#e2e8f0}
+.v-btn:hover:not(:disabled){border-color:#38bdf8;background:rgba(56,189,248,.14)}
+.v-btn:disabled{cursor:not-allowed;opacity:.75}
+.v-btn.ok{border-color:#10b981;background:rgba(16,185,129,.2);color:#34d399;opacity:1}
+.math-q{font-size:13px;font-weight:800;color:#e2e8f0;margin-bottom:9px;text-align:center}
+.math-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.m-opt{
+  border:1px solid rgba(148,163,184,.28);border-radius:9px;padding:9px 4px;
+  background:rgba(30,41,59,.8);color:#f8fafc;font-size:13px;font-weight:800;
+  cursor:pointer;transition:.15s
+}
+.m-opt:hover:not(:disabled){border-color:#38bdf8;background:rgba(56,189,248,.16)}
+.m-opt:disabled{opacity:.5;cursor:not-allowed}
+.m-opt.right{border-color:#10b981;background:#10b981;color:#fff;opacity:1}
+.m-opt.wrong{border-color:#f43f5e;background:rgba(244,63,94,.22);color:#fda4af}
 .ts-wrap{display:flex;justify-content:center;min-height:65px;align-items:center}
 .load-box{text-align:center;padding:18px 10px}
 .load-num{font-size:52px;font-weight:900;color:#38bdf8;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:6px}
@@ -113,23 +126,20 @@ h1{
   font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:#38bdf8;
   word-break:break-all;margin-top:6px;user-select:all
 }
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .partner-card{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-top:14px;padding:12px 14px;border-radius:14px;text-decoration:none;
+  display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+  padding:10px 11px;border-radius:13px;text-decoration:none;
   background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(56,189,248,.10));
   border:1px solid rgba(129,140,248,.35);transition:.2s
 }
 .partner-card:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.65)}
 .partner-tag{
-  display:inline-block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
-  padding:2px 7px;border-radius:99px;background:rgba(129,140,248,.22);color:#a5b4fc;margin-bottom:3px
+  display:inline-block;width:fit-content;font-size:8.5px;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;padding:2px 6px;border-radius:99px;background:rgba(129,140,248,.22);color:#a5b4fc
 }
-.partner-name{font-size:13px;font-weight:800;color:#f8fafc}
-.partner-desc{font-size:11px;color:#94a3b8;margin-top:1px}
-.partner-go{
-  font-size:11px;font-weight:800;color:#38bdf8;white-space:nowrap;padding:7px 11px;
-  border-radius:9px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.32);flex-shrink:0
-}
+.partner-name{font-size:12px;font-weight:800;color:#f8fafc}
+.partner-go{font-size:10.5px;font-weight:800;color:#38bdf8}
 .hidden{display:none!important}
 .toast{
   position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-100px);
@@ -174,8 +184,8 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
         </div>
         <span id="joinBadge" class="pill wait">Chưa mở</span>
       </div>
-      <button id="btnJoin" class="btn-discord">✦ MỞ DISCORD SERVER ↗</button>
-      <button id="btnToTab2" class="btn-main" disabled>TÔI ĐÃ THAM GIA DISCORD →</button>
+      <button id="btnJoin" class="btn-discord" type="button">✦ MỞ DISCORD SERVER ↗</button>
+      <button id="btnToTab2" class="btn-main" type="button" disabled>TÔI ĐÃ THAM GIA DISCORD →</button>
     </div>
 
     <!-- TAB 2: 4 NÚT CHUYỂN HƯỚNG (45s, 50s, 60s, 90s) -->
@@ -193,10 +203,10 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
       </div>
       <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
       <div class="tasks" id="taskList"></div>
-      <button id="btnToTab3" class="btn-main" disabled>TIẾP TỤC XÁC MINH RÔ BỐT →</button>
+      <button id="btnToTab3" class="btn-main" type="button" disabled>TIẾP TỤC XÁC MINH RÔ BỐT →</button>
     </div>
 
-    <!-- TAB 3: XÁC MINH KHÔNG PHẢI RÔ BỐT (2 LẦN NỐI TIẾP, KHÓA 1 CHIỀU) -->
+    <!-- TAB 3: XÁC MINH KHÔNG PHẢI RÔ BỐT (2 LẦN CHẮC CHẮN, KHÔNG LỖI) -->
     <div id="s3" class="hidden">
       <div class="step-head">
         <div class="num">03</div>
@@ -213,10 +223,9 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
           <span id="vPill1" class="pill wait">Chưa xong</span>
         </div>
         <div id="tsWrap1" class="ts-wrap hidden"><div id="ts1"></div></div>
-        <label id="fb1" class="chk-row">
-          <input type="checkbox" id="chk1">
-          <span>Tôi không phải là rô bốt (Lần 1)</span>
-        </label>
+        <div id="fb1">
+          <button id="btnVerify1" class="v-btn" type="button">🛡️ Bấm để xác minh tôi không phải rô bốt</button>
+        </div>
       </div>
 
       <!-- LẦN 2 -->
@@ -226,13 +235,13 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
           <span id="vPill2" class="pill wait">Đang khóa</span>
         </div>
         <div id="tsWrap2" class="ts-wrap hidden"><div id="ts2"></div></div>
-        <label id="fb2" class="chk-row">
-          <input type="checkbox" id="chk2" disabled>
-          <span>Tôi xác nhận lại không phải là rô bốt (Lần 2)</span>
-        </label>
+        <div id="fb2">
+          <div class="math-q" id="mathQ">Đợi hoàn thành lần 1...</div>
+          <div class="math-grid" id="mathGrid"></div>
+        </div>
       </div>
 
-      <button id="btnToTab4" class="btn-main" disabled>HOÀN TẤT &amp; TẢI KEY (15s) →</button>
+      <button id="btnToTab4" class="btn-main" type="button" disabled>HOÀN TẤT &amp; TẢI KEY (15s) →</button>
     </div>
 
     <!-- TAB 4: ĐỢI 15S LOAD KEY -> NHẬN KEY -->
@@ -256,44 +265,50 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
           <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:.12em">✓ KEY ĐÃ SẴN SÀNG</div>
           <div id="keyText" class="key-val"></div>
         </div>
-        <button id="btnCopy" class="btn-main">SAO CHÉP KEY</button>
-        <button id="btnReset" class="btn-sec">LẤY KEY MỚI</button>
+        <button id="btnCopy" class="btn-main" type="button">SAO CHÉP KEY</button>
+        <button id="btnReset" class="btn-sec" type="button">LẤY KEY MỚI</button>
       </div>
     </div>
 
-    <!-- THẺ ĐỐI TÁC (GỌN ĐẸP, KHÔNG POP-UP) -->
-    <a class="partner-card" href="https://datthangmeomeo1.github.io/devx.code.net/" target="_blank" rel="noopener noreferrer">
-      <div style="min-width:0">
-        <span class="partner-tag">✦ Đối tác • Tài trợ</span>
+    <!-- 2 THẺ ĐỐI TÁC GỌN ĐẸP -->
+    <div class="partner-grid">
+      <a class="partner-card" href="https://datthangmeomeo1.github.io/devx.code.net/" target="_blank" rel="noopener noreferrer">
+        <span class="partner-tag">✦ Đối tác 1</span>
         <div class="partner-name">DevX.Code.Net</div>
-        <div class="partner-desc">Ghé xem web cực chất của anh em đối tác LAM HUB</div>
-      </div>
-      <span class="partner-go">Ghé thăm ↗</span>
-    </a>
+        <span class="partner-go">Ghé thăm ↗</span>
+      </a>
+      <a class="partner-card" href="https://datthangmeomeo1.github.io/devxcode/" target="_blank" rel="noopener noreferrer">
+        <span class="partner-tag">✦ Đối tác 2</span>
+        <div class="partner-name">DevXCode (Mới)</div>
+        <span class="partner-go">Ghé thăm ↗</span>
+      </a>
+    </div>
   </section>
 
-  <footer>GET KEY BY LAM HUB • v5.0</footer>
+  <footer>GET KEY BY LAM HUB • v5.1</footer>
 </main>
 
 <script>
 // ====== CẤU HÌNH ======
 const DISCORD_URL = "https://discord.gg/3HDv2SKzR";
-const PARTNER_URL = "https://datthangmeomeo1.github.io/devx.code.net/";
-const TURNSTILE_SITE_KEY = ""; // Dán Site Key công khai Cloudflare Turnstile vào đây (khi có)
-const WORKER_API_URL = "";     // Dán URL Cloudflare Worker vào đây (khi có)
+const PARTNER_1_URL = "https://datthangmeomeo1.github.io/devx.code.net/";
+const PARTNER_2_URL = "https://datthangmeomeo1.github.io/devxcode/";
+const TURNSTILE_SITE_KEY = ""; // Dán Site Key công khai Cloudflare Turnstile vào đây (nếu có)
+const WORKER_API_URL = "";     // Dán URL Cloudflare Worker vào đây (nếu có)
 const KEY_LOAD_SECONDS = 15;
 
-// Tab 2: 4 liên kết (Discord + Đối tác) với thời gian 45s, 50s, 60s, 90s
+// Tab 2: 4 liên kết (Discord + 2 web đối tác) với thời gian 45s, 50s, 60s, 90s
 const TASKS = [
   { title: "1. Mở Discord LAM HUB", sub: "Chuyển hướng cộng đồng", btn: "Mở (45s)", url: DISCORD_URL, wait: 45, cls: "discord" },
-  { title: "2. Ghé thăm DevX.Code.Net", sub: "Đối tác LAM HUB", btn: "Mở (50s)", url: PARTNER_URL, wait: 50, cls: "partner" },
-  { title: "3. Xác nhận cộng đồng LAM HUB", sub: "Chuyển hướng Discord", btn: "Mở (60s)", url: DISCORD_URL, wait: 60, cls: "discord" },
-  { title: "4. Khám phá đối tác DevX", sub: "Đối tác LAM HUB", btn: "Mở (90s)", url: PARTNER_URL, wait: 90, cls: "partner" }
+  { title: "2. Ghé thăm DevX.Code.Net", sub: "Đối tác LAM HUB", btn: "Mở (50s)", url: PARTNER_1_URL, wait: 50, cls: "partner" },
+  { title: "3. Ghé thăm DevXCode (Mới)", sub: "Đối tác LAM HUB", btn: "Mở (60s)", url: PARTNER_2_URL, wait: 60, cls: "partner2" },
+  { title: "4. Xác nhận cộng đồng LAM HUB", sub: "Chuyển hướng Discord", btn: "Mở (90s)", url: DISCORD_URL, wait: 90, cls: "discord" }
 ];
 
 let joined = false;
 let taskState = TASKS.map(t => ({ done: false, running: false, left: t.wait, lastW: 0, lastP: 0, timer: null }));
-let v1Done = false, v2Done = false;
+let v1Done = false, v1Busy = false, v2Done = false;
+let mathAnswer = 0;
 let tsToken1 = "", tsToken2 = "", tsId1 = null, tsId2 = null;
 let sessionToken = "", loadTimer = null;
 
@@ -356,6 +371,7 @@ function renderTasks() {
       <div class="t-sub">${st.done ? "Đã hoàn thành ✓" : st.running ? `Đang đếm ngược... còn ${st.left}s` : t.sub}</div>`;
 
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "t-btn " + (st.done ? "done" : t.cls);
     btn.textContent = st.done ? "Xong ✓" : st.running ? `${st.left}s` : t.btn;
     btn.disabled = st.done || st.running;
@@ -382,7 +398,6 @@ function runTask(i) {
   clearInterval(st.timer);
   st.timer = setInterval(() => {
     const nw = Date.now(), np = performance.now();
-    // Anti-cheat: phát hiện tua đồng hồ bất thường
     if (Math.abs((nw - st.lastW) - (np - st.lastP)) > 3500) {
       st.left = t.wait; st.lastW = nw; st.lastP = np;
       toast("Phát hiện lệch đồng hồ! Đã reset mục này.");
@@ -405,43 +420,79 @@ document.getElementById("btnToTab3").addEventListener("click", () => {
   initRobotChecks();
 });
 
-// ===== TAB 3: XÁC MINH RÔ BỐT 2 LẦN (KHÓA 1 CHIỀU) =====
+// ===== TAB 3: XÁC MINH RÔ BỐT 2 LẦN (TURNSTILE HOẶC FALLBACK CHỐNG LỖI) =====
 function updateVerifyBtn() {
   document.getElementById("btnToTab4").disabled = !(v1Done && v2Done);
 }
 
+function buildMathChallenge() {
+  const a = Math.floor(Math.random() * 8) + 3;
+  const b = Math.floor(Math.random() * 8) + 2;
+  mathAnswer = a + b;
+  const opts = new Set([mathAnswer]);
+  while (opts.size < 4) {
+    const wrong = mathAnswer + (Math.floor(Math.random() * 7) - 3);
+    if (wrong > 0 && wrong !== mathAnswer) opts.add(wrong);
+  }
+  const shuffled = [...opts].sort(() => Math.random() - 0.5);
+
+  document.getElementById("mathQ").textContent = `Chọn đáp án đúng: ${a} + ${b} = ?`;
+  const grid = document.getElementById("mathGrid");
+  grid.innerHTML = "";
+  shuffled.forEach(val => {
+    const bEl = document.createElement("button");
+    bEl.type = "button";
+    bEl.className = "m-opt";
+    bEl.textContent = val;
+    bEl.disabled = !v1Done || v2Done;
+    bEl.addEventListener("click", () => {
+      if (!v1Done || v2Done) return;
+      if (val === mathAnswer) {
+        bEl.classList.add("right");
+        lockCheck2();
+      } else {
+        bEl.classList.add("wrong");
+        toast("Sai rồi! Thử phép tính mới nhé.");
+        setTimeout(() => buildMathChallenge(), 550);
+      }
+    });
+    grid.appendChild(bEl);
+  });
+}
+
 function lockCheck1() {
   v1Done = true;
-  const c1 = document.getElementById("vCard1");
-  c1.classList.add("done");
+  v1Busy = false;
+  document.getElementById("vCard1").classList.add("done");
   const p1 = document.getElementById("vPill1");
   p1.textContent = "Đã xong ✓"; p1.className = "pill ok";
-  const chk1 = document.getElementById("chk1");
-  chk1.checked = true; chk1.disabled = true;
+  const b1 = document.getElementById("btnVerify1");
+  b1.textContent = "✓ Đã xác minh Lần 1";
+  b1.classList.add("ok");
+  b1.disabled = true;
 
   // Mở khóa lần 2
-  const c2 = document.getElementById("vCard2");
-  c2.classList.remove("locked");
+  document.getElementById("vCard2").classList.remove("locked");
   const p2 = document.getElementById("vPill2");
   p2.textContent = "Chờ xác minh"; p2.className = "pill wait";
 
   if (TURNSTILE_SITE_KEY) {
     renderTurnstileWidget("#ts2", 2);
   } else {
-    document.getElementById("chk2").disabled = false;
+    document.getElementById("tsWrap2").classList.add("hidden");
+    document.getElementById("fb2").classList.remove("hidden");
+    buildMathChallenge();
   }
-  toast("Xong lần 1/2! Tiếp tục xác minh lần 2.");
+  toast("Xong lần 1/2! Hoàn thành tiếp lần 2.");
   updateVerifyBtn();
 }
 
 function lockCheck2() {
   v2Done = true;
-  const c2 = document.getElementById("vCard2");
-  c2.classList.add("done");
+  document.getElementById("vCard2").classList.add("done");
   const p2 = document.getElementById("vPill2");
   p2.textContent = "Đã xong ✓"; p2.className = "pill ok";
-  const chk2 = document.getElementById("chk2");
-  chk2.checked = true; chk2.disabled = true;
+  document.querySelectorAll(".m-opt").forEach(x => { x.disabled = true; });
   toast("Đã xác minh đủ 2/2! Bấm tải key.");
   updateVerifyBtn();
 }
@@ -468,19 +519,20 @@ function renderTurnstileWidget(selector, num) {
           if (num === 2 && !v2Done) { tsToken2 = tok; lockCheck2(); }
         },
         "error-callback": () => {
-          document.getElementById("vPill" + num).textContent = "Lỗi tải CAPTCHA";
-        },
-        "expired-callback": () => {
-          document.getElementById("vPill" + num).textContent = "Hết hạn, thử lại";
+          // Tự fallback mượt nếu lỗi domain/Turnstile
+          wrap.classList.add("hidden");
+          fb.classList.remove("hidden");
+          if (num === 2) buildMathChallenge();
         }
       });
       if (num === 1) tsId1 = wid; else tsId2 = wid;
-    } else if (tries++ < 25) {
+    } else if (tries++ < 15) {
       setTimeout(waitApi, 300);
     } else {
-      // Nếu script Cloudflare bị chặn mạng -> báo rõ lỗi, không bật bậy nút
-      wrap.innerHTML = `<span style="font-size:11px;color:#fb7185;font-weight:700">Không tải được Cloudflare Turnstile. Vui lòng tắt AdBlock rồi tải lại trang.</span>`;
-      document.getElementById("vPill" + num).textContent = "Bị chặn";
+      // Nếu Cloudflare bị chặn bởi AdBlock -> tự chuyển sang fallback không lỗi
+      wrap.classList.add("hidden");
+      fb.classList.remove("hidden");
+      if (num === 2) buildMathChallenge();
     }
   };
   waitApi();
@@ -490,25 +542,23 @@ function initRobotChecks() {
   updateVerifyBtn();
   if (TURNSTILE_SITE_KEY) {
     renderTurnstileWidget("#ts1", 1);
-    document.getElementById("tsWrap2").classList.add("hidden");
-    document.getElementById("fb2").classList.add("hidden");
   } else {
     document.getElementById("tsWrap1").classList.add("hidden");
     document.getElementById("tsWrap2").classList.add("hidden");
     document.getElementById("fb1").classList.remove("hidden");
     document.getElementById("fb2").classList.remove("hidden");
+    document.getElementById("mathQ").textContent = "Hoàn thành lần 1 để mở câu hỏi...";
+    document.getElementById("mathGrid").innerHTML = "";
   }
 }
 
-document.getElementById("chk1").addEventListener("change", e => {
-  if (e.target.checked && !v1Done) lockCheck1();
-  else e.target.checked = v1Done;
-});
-
-document.getElementById("chk2").addEventListener("change", e => {
-  if (!v1Done) { e.target.checked = false; return; }
-  if (e.target.checked && !v2Done) lockCheck2();
-  else e.target.checked = v2Done;
+document.getElementById("btnVerify1").addEventListener("click", () => {
+  if (v1Done || v1Busy) return;
+  v1Busy = true;
+  const b1 = document.getElementById("btnVerify1");
+  b1.disabled = true;
+  b1.textContent = "⏳ Đang kiểm tra...";
+  setTimeout(() => lockCheck1(), 1500);
 });
 
 document.getElementById("btnToTab4").addEventListener("click", () => {
@@ -544,7 +594,7 @@ function startKeyLoading() {
     if (left <= 0) {
       clearInterval(loadTimer);
       let finalKey = "";
-      if (WORKER_API_URL && TURNSTILE_SITE_KEY) {
+      if (WORKER_API_URL && TURNSTILE_SITE_KEY && (tsToken2 || tsToken1)) {
         try {
           const r = await fetch(WORKER_API_URL.replace(/\/+$/, "") + "/claim", {
             method: "POST",
@@ -588,12 +638,13 @@ document.getElementById("btnCopy").addEventListener("click", async () => {
 document.getElementById("btnReset").addEventListener("click", () => {
   clearInterval(loadTimer);
   taskState.forEach((s, i) => { clearInterval(s.timer); s.done = false; s.running = false; s.left = TASKS[i].wait; });
-  joined = false; v1Done = false; v2Done = false; tsToken1 = ""; tsToken2 = "";
+  joined = false; v1Done = false; v1Busy = false; v2Done = false; tsToken1 = ""; tsToken2 = "";
   document.getElementById("btnToTab2").disabled = true;
   document.getElementById("joinBadge").textContent = "Chưa mở";
   document.getElementById("joinBadge").className = "pill wait";
-  document.getElementById("chk1").checked = false; document.getElementById("chk1").disabled = false;
-  document.getElementById("chk2").checked = false; document.getElementById("chk2").disabled = true;
+  const b1 = document.getElementById("btnVerify1");
+  b1.textContent = "🛡️ Bấm để xác minh tôi không phải rô bốt";
+  b1.className = "v-btn"; b1.disabled = false;
   document.getElementById("vCard1").classList.remove("done");
   document.getElementById("vCard2").className = "v-card locked";
   document.getElementById("vPill1").textContent = "Chưa xong"; document.getElementById("vPill1").className = "pill wait";
