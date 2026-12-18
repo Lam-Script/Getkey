@@ -3,428 +3,610 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DELTA KEY SYSTEM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEY KEY BY LAM HUB</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 *{box-sizing:border-box}
+
+:root{
+ --blue:#299be6;
+ --dark:#1768a7;
+ --light:#eaf7ff;
+}
 
 body{
  margin:0;
  min-height:100vh;
- background:
- radial-gradient(ellipse at 50% 0%,#38116d 0%,transparent 55%),
- #080811;
- color:white;
- font-family:Inter,Arial,sans-serif;
+ padding:35px 14px;
  display:flex;
  justify-content:center;
  align-items:center;
- padding:25px 12px;
+ font-family:Inter,sans-serif;
+ color:#254e6e;
+ background:
+ radial-gradient(ellipse at 15% 15%,#c5edff,transparent 40%),
+ radial-gradient(ellipse at 90% 85%,#c5e4ff,transparent 45%),
+ linear-gradient(135deg,#f8fcff,#e4f4ff);
+ overflow-x:hidden;
 }
 
-.container{
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.45;
+ background-image:
+ radial-gradient(#fff 1.5px,transparent 1.5px);
+ background-size:35px 35px;
+}
+
+.spark{
+ position:fixed;
+ height:2px;
+ width:150px;
+ background:linear-gradient(90deg,transparent,#fff,#4ac4ff,transparent);
+ box-shadow:0 0 12px #66cfff;
+ transform:rotate(-35deg);
+ animation:shine 5s linear infinite;
+ pointer-events:none;
+ z-index:10;
+}
+
+@keyframes shine{
+ 0%{left:-200px;top:20%;opacity:0}
+ 15%{opacity:1}
+ 100%{left:120%;top:90%;opacity:0}
+}
+
+.wrap{
  width:100%;
  max-width:470px;
+ position:relative;
+ z-index:1;
 }
 
-.header{text-align:center;margin-bottom:25px}
+.header{
+ text-align:center;
+ margin-bottom:23px;
+}
 
-.logo{
- font-family:Orbitron;
- font-size:34px;
+.brand{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ font-size:13px;
  font-weight:900;
- color:#c18aff;
- text-shadow:0 0 20px #a34cff;
+ letter-spacing:2px;
+ color:#267fba;
+}
+
+.brand-icon{
+ width:38px;
+ height:38px;
+ display:grid;
+ place-items:center;
+ background:#fff;
+ border-radius:13px;
+ box-shadow:0 5px 20px #4eaae530;
+ font-size:20px;
+}
+
+h1{
+ font-size:38px;
+ font-weight:900;
+ letter-spacing:-2px;
+ margin:20px 0 5px;
+ background:linear-gradient(90deg,#1683ca,#54c9ef);
+ color:transparent;
+ background-clip:text;
+}
+
+.sub{
+ font-size:11px;
+ color:#7294ad;
  letter-spacing:3px;
 }
 
-.subtitle{
- color:#aaa0c5;
- font-size:12px;
- letter-spacing:4px;
- margin-top:9px;
+.online{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ margin-top:16px;
+ padding:7px 13px;
+ background:#e0f8ed;
+ border:1px solid #b5ecd2;
+ color:#239c69;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:800;
 }
 
-.status{
- display:inline-block;
- margin-top:15px;
- padding:7px 14px;
- border:1px solid #7136aa;
- border-radius:30px;
- color:#c99aff;
- font-size:11px;
+.dot{
+ width:7px;height:7px;
+ background:#29c58b;
+ border-radius:50%;
+ box-shadow:0 0 8px #29c58b;
 }
 
 .card{
- background:linear-gradient(145deg,#171322,#100d19);
- border:1px solid #503078;
- border-radius:19px;
+ background:rgba(255,255,255,.87);
+ border:1px solid rgba(255,255,255,.95);
+ border-radius:23px;
  padding:23px;
  margin-bottom:15px;
- box-shadow:0 0 30px #7927b51c;
+ box-shadow:0 12px 40px #418fc51c;
+ backdrop-filter:blur(15px);
+ animation:appear .5s ease;
 }
 
-.step{
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.hidden{display:none!important}
+
+.step-head{
  display:flex;
  align-items:center;
  gap:12px;
- margin-bottom:17px;
+ margin-bottom:20px;
 }
 
-.number{
- width:34px;
- height:34px;
- border-radius:10px;
- background:#7438a8;
- display:flex;
- justify-content:center;
- align-items:center;
- font-weight:800;
+.num{
+ width:38px;height:38px;
+ display:grid;place-items:center;
+ border-radius:12px;
+ background:linear-gradient(135deg,#299be6,#65cbf4);
+ color:white;
+ font-weight:900;
+ box-shadow:0 5px 13px #299be650;
 }
 
-.step-title{font-weight:800;font-size:15px}
-.step-desc{font-size:11px;color:#958ca9;margin-top:4px}
+.heading{
+ font-size:14px;
+ font-weight:900;
+ color:#285b80;
+}
+
+.desc{
+ font-size:11px;
+ color:#91a8bb;
+ margin-top:4px;
+}
 
 button{
+ border:none;
+ border-radius:12px;
+ padding:15px;
  width:100%;
- padding:14px;
- border:0;
- border-radius:10px;
- background:linear-gradient(90deg,#8535dc,#bd55f5);
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:.6px;
  color:white;
- font-weight:800;
  cursor:pointer;
- font-size:13px;
- transition:.2s;
+ background:linear-gradient(110deg,#2087d1,#4bc3ee);
+ box-shadow:0 7px 18px #329fdf35;
+ transition:.25s;
 }
 
 button:hover{
- transform:translateY(-2px);
- box-shadow:0 0 20px #a64dff70;
+ transform:translateY(-3px);
+ box-shadow:0 10px 25px #329fdf65;
 }
 
+button:active{transform:scale(.98)}
+
 button:disabled{
- opacity:.35;
+ opacity:.4;
  cursor:not-allowed;
  transform:none;
  box-shadow:none;
 }
 
-.discord{background:linear-gradient(90deg,#475de7,#7289da)}
+.discord{
+ background:#5865f2;
+ box-shadow:0 7px 18px #5865f240;
+}
 
-.small{
+.note{
  font-size:11px;
- color:#958ca9;
- line-height:1.7;
- margin-top:12px;
+ color:#829db2;
+ line-height:1.8;
+ margin:14px 0;
 }
 
 .timer{
- font-family:Orbitron;
- font-size:40px;
- color:#c58aff;
+ font-size:57px;
  text-align:center;
- margin:20px 0;
- text-shadow:0 0 20px #a34cff;
+ font-weight:900;
+ letter-spacing:-3px;
+ color:#299be6;
+ margin:20px 0 10px;
 }
 
 .progress{
- height:7px;
- background:#30263e;
- border-radius:20px;
+ width:100%;
+ height:8px;
+ background:#e3f1fa;
+ border-radius:30px;
  overflow:hidden;
- margin:15px 0;
 }
 
 .bar{
- height:100%;
  width:0%;
- background:linear-gradient(90deg,#8236de,#e17cff);
+ height:100%;
+ background:linear-gradient(90deg,#299be6,#73d8f6);
+ border-radius:30px;
  transition:width .3s;
 }
 
+.center{text-align:center}
+
 .challenge{
- border:1px solid #57406f;
- padding:15px;
- border-radius:12px;
+ background:#f2f9ff;
+ border:1px solid #dceefa;
+ border-radius:14px;
+ padding:16px;
  margin-bottom:12px;
- background:#171323;
 }
 
 .check{
  display:flex;
- gap:12px;
  align-items:center;
+ gap:11px;
+ font-size:12px;
+ font-weight:600;
  cursor:pointer;
- font-size:13px;
- line-height:1.5;
 }
 
 .check input{
- accent-color:#b45aff;
- width:18px;
- height:18px;
+ width:19px;
+ height:19px;
+ accent-color:#299be6;
 }
 
-.hidden{display:none!important}
-
 .keybox{
- background:#090711;
- border:1px dashed #b66cff;
- border-radius:12px;
- padding:18px 10px;
+ padding:20px 10px;
  text-align:center;
- font-family:Orbitron;
- font-size:17px;
- color:#d9a6ff;
+ background:linear-gradient(135deg,#eff9ff,#e1f3ff);
+ border:1px dashed #4aabe0;
+ border-radius:15px;
+ color:#2084c4;
+ font-weight:900;
+ font-size:15px;
  overflow-wrap:anywhere;
- margin:15px 0;
+ margin:20px 0;
 }
 
 .success{
- color:#8effbd;
+ color:#23a878;
  text-align:center;
- font-weight:800;
+ font-weight:900;
  font-size:13px;
+ margin-bottom:20px;
+}
+
+.secondary{
+ background:#e9f5fc;
+ color:#287eaf;
+ box-shadow:none;
+ margin-top:10px;
 }
 
 .footer{
  text-align:center;
- color:#655d76;
+ color:#89a8bf;
  font-size:10px;
- margin-top:20px;
+ line-height:2;
+ margin-top:22px;
+}
+
+.toast{
+ position:fixed;
+ top:20px;
+ left:50%;
+ transform:translateX(-50%) translateY(-100px);
+ background:white;
+ color:#2586bd;
+ padding:13px 20px;
+ border-radius:12px;
+ box-shadow:0 5px 25px #277ca533;
+ z-index:99;
+ font-size:12px;
+ font-weight:800;
+ transition:.3s;
+}
+.toast.show{
+ transform:translateX(-50%) translateY(0);
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="spark"></div>
+<div class="toast" id="toast"></div>
 
- <div class="header">
-  <div class="logo">DELTA</div>
-  <div class="subtitle">PREMIUM KEY SYSTEM</div>
-  <div class="status">● SYSTEM ONLINE</div>
+<main class="wrap">
+
+<header class="header">
+ <div class="brand">
+  <div class="brand-icon">🔑</div>
+  LAM HUB OFFICIAL
  </div>
 
- <!-- STEP 1 -->
- <section class="card" id="step1">
-  <div class="step">
-   <div class="number">01</div>
-   <div>
-    <div class="step-title">JOIN OUR DISCORD</div>
-    <div class="step-desc">Tham gia cộng đồng để tiếp tục</div>
-   </div>
+ <h1>GEY KEY</h1>
+ <div class="sub">BY LAM HUB</div>
+
+ <div class="online">
+  <span class="dot"></span>
+  SYSTEM ONLINE
+ </div>
+</header>
+
+<!-- JOIN -->
+<section class="card" id="s1">
+
+ <div class="step-head">
+  <div class="num">01</div>
+  <div>
+   <div class="heading">JOIN OUR DISCORD</div>
+   <div class="desc">Join our community to continue</div>
   </div>
-
-  <button class="discord" onclick="joinDiscord()">
-   ✦ JOIN DISCORD SERVER
-  </button>
-
-  <p class="small">
-   Hãy tham gia Discord trước khi tiếp tục.
-   Sau khi tham gia, quay lại trang này và xác nhận.
-  </p>
-
-  <button id="joined" disabled onclick="startTimer()">
-   I'VE JOINED
-  </button>
- </section>
-
- <!-- STEP 2 -->
- <section class="card hidden" id="step2">
-  <div class="step">
-   <div class="number">02</div>
-   <div>
-    <div class="step-title">SECURITY WAIT</div>
-    <div class="step-desc">Vui lòng chờ để mở khóa bước tiếp theo</div>
-   </div>
-  </div>
-
-  <div class="timer" id="timer">60</div>
-  <div class="progress"><div class="bar" id="bar"></div></div>
-
-  <p class="small" id="timerStatus">
-   Đang xác nhận thời gian...
-  </p>
-
-  <p class="small">
-   ⚠️ Nếu rời trang liên tục từ 5 giây, bộ đếm sẽ đặt lại.
-  </p>
- </section>
-
- <!-- STEP 3 -->
- <section class="card hidden" id="step3">
-  <div class="step">
-   <div class="number">03</div>
-   <div>
-    <div class="step-title">HUMAN VERIFICATION</div>
-    <div class="step-desc">Hoàn thành 2 bước xác nhận người dùng</div>
-   </div>
-  </div>
-
-  <div class="challenge">
-   <label class="check">
-    <input type="checkbox" id="human1">
-    Tôi xác nhận mình là người dùng thật.
-   </label>
-  </div>
-
-  <div class="challenge">
-   <label class="check">
-    <input type="checkbox" id="human2" disabled>
-    Tôi đồng ý tiếp tục và không phải bot tự động.
-   </label>
-  </div>
-
-  <button id="verify" disabled onclick="finishVerification()">
-   VERIFY NOW
-  </button>
- </section>
-
- <!-- STEP 4 -->
- <section class="card hidden" id="step4">
-  <div class="success">✓ VERIFICATION COMPLETED</div>
-
-  <div class="step" style="margin-top:20px">
-   <div class="number">04</div>
-   <div>
-    <div class="step-title">YOUR PREMIUM KEY</div>
-    <div class="step-desc">Key demo được tạo ngẫu nhiên</div>
-   </div>
-  </div>
-
-  <div class="keybox" id="key">GENERATING...</div>
-
-  <button onclick="copyKey()">COPY KEY</button>
-
-  <p class="small" style="text-align:center">
-   Save your key somewhere safe!
-  </p>
- </section>
-
- <div class="footer">
-  DELTA KEY SYSTEM © 2026<br>
-  PREMIUM ACCESS • DEMO VERSION
  </div>
 
-</div>
+ <button class="discord" onclick="joinDiscord()">
+  ✦ JOIN DISCORD SERVER ↗
+ </button>
+
+ <p class="note">
+  Join the LAM HUB community and return here
+  to continue the key process.
+ </p>
+
+ <button id="joined" disabled onclick="startTimer()">
+  I'VE JOINED DISCORD
+ </button>
+</section>
+
+<!-- WAIT -->
+<section class="card hidden" id="s2">
+
+ <div class="step-head">
+  <div class="num">02</div>
+  <div>
+   <div class="heading">SECURITY CHECK</div>
+   <div class="desc">Please wait before continuing</div>
+  </div>
+ </div>
+
+ <div class="timer" id="timer">60</div>
+
+ <div class="progress">
+  <div class="bar" id="bar"></div>
+ </div>
+
+ <p class="note center" id="waitText">
+  Preparing verification...
+ </p>
+
+ <p class="note center">
+  ⚡ Keep this page open. Leaving for 5 seconds
+  or longer will reset the timer.
+ </p>
+
+</section>
+
+<!-- VERIFY -->
+<section class="card hidden" id="s3">
+
+ <div class="step-head">
+  <div class="num">03</div>
+  <div>
+   <div class="heading">HUMAN VERIFICATION</div>
+   <div class="desc">Complete both verification steps</div>
+  </div>
+ </div>
+
+ <div class="challenge">
+  <label class="check">
+   <input type="checkbox" id="v1">
+   I confirm that I am a human.
+  </label>
+ </div>
+
+ <div class="challenge">
+  <label class="check">
+   <input type="checkbox" id="v2" disabled>
+   I agree to continue to LAM HUB.
+  </label>
+ </div>
+
+ <button id="verify" disabled onclick="finish()">
+  ✓ VERIFY NOW
+ </button>
+
+ <p class="note center">
+  Two demo confirmation steps. Not a real CAPTCHA.
+ </p>
+
+</section>
+
+<!-- KEY -->
+<section class="card hidden" id="s4">
+
+ <div class="success">
+  ✓ VERIFICATION COMPLETED
+ </div>
+
+ <div class="step-head">
+  <div class="num">04</div>
+  <div>
+   <div class="heading">YOUR GEY KEY</div>
+   <div class="desc">Your generated demo access key</div>
+  </div>
+ </div>
+
+ <div class="keybox" id="key">
+  GENERATING...
+ </div>
+
+ <button onclick="copyKey()">
+  COPY YOUR KEY ✦
+ </button>
+
+ <button class="secondary" onclick="location.reload()">
+  GENERATE ANOTHER DEMO KEY
+ </button>
+
+ <p class="note center">
+  Thank you for using LAM HUB!
+ </p>
+</section>
+
+<footer class="footer">
+ GEY KEY BY LAM HUB<br>
+ BLUE EDITION • VERSION 2.0<br>
+ ✦ THANK YOU FOR USING OUR SYSTEM ✦
+</footer>
+
+</main>
 
 <script>
-const discordURL = "https://discord.gg/3HDv2SKzR";
+const DISCORD =
+ "https://discord.gg/3HDv2SKzR";
 
 let seconds = 60;
 let interval = null;
-let hiddenSince = null;
-let timerFinished = false;
-let discordClicked = false;
+let hiddenAt = null;
+let completed = false;
+let joined = false;
+let awayReset = false;
+
+function toast(message){
+ const t = document.getElementById("toast");
+ t.textContent = message;
+ t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2500);
+}
+
+function show(id){
+ document.querySelectorAll(".card")
+ .forEach(el=>el.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+}
 
 function joinDiscord(){
- discordClicked = true;
- window.open(discordURL, "_blank");
+ joined = true;
+ window.open(DISCORD,"_blank");
  document.getElementById("joined").disabled = false;
+ toast("Discord invite opened!");
 }
 
 function startTimer(){
- if(!discordClicked) return;
+ if(!joined)return;
 
- document.getElementById("step1").classList.add("hidden");
- document.getElementById("step2").classList.remove("hidden");
-
+ show("s2");
  seconds = 60;
- timerFinished = false;
+ completed = false;
+ awayReset = false;
 
- updateTimer();
+ update();
 
  clearInterval(interval);
 
  interval = setInterval(()=>{
-  if(document.hidden) return;
+  if(document.hidden)return;
 
   seconds--;
+  update();
 
-  updateTimer();
-
-  if(seconds <= 0){
+  if(seconds<=0){
    clearInterval(interval);
-   timerFinished = true;
-   document.getElementById("timerStatus").textContent =
-    "✓ Timer completed! You can continue.";
-   document.getElementById("step2").classList.add("hidden");
-   document.getElementById("step3").classList.remove("hidden");
+   completed = true;
+   show("s3");
+   toast("Timer completed! Verify now.");
   }
  },1000);
 }
 
-function updateTimer(){
- document.getElementById("timer").textContent = seconds;
- document.getElementById("bar").style.width =
-  ((60-seconds)/60*100)+"%";
- document.getElementById("timerStatus").textContent =
-  "Please wait... "+seconds+" seconds remaining";
+function update(){
+ document.getElementById("timer").textContent=seconds;
+ document.getElementById("bar").style.width=
+ ((60-seconds)/60*100)+"%";
+
+ document.getElementById("waitText").textContent=
+ seconds>0
+ ? "Please wait "+seconds+" seconds..."
+ : "Completed!";
 }
 
-// Kiểm tra việc rời tab
+// Tab tracking
 document.addEventListener("visibilitychange",()=>{
  if(document.hidden){
-  hiddenSince = Date.now();
- }else if(hiddenSince !== null){
-  const away = (Date.now()-hiddenSince)/1000;
-  hiddenSince = null;
+  hiddenAt=Date.now();
+ }else if(hiddenAt!==null){
+  const duration=(Date.now()-hiddenAt)/1000;
+  hiddenAt=null;
 
-  if(away >= 5 && !timerFinished){
-   seconds = 60;
-   updateTimer();
-   document.getElementById("timerStatus").textContent =
-    "⚠ You were away for 5 seconds. Timer restarted.";
+  if(duration>=5 && !completed){
+   seconds=60;
+   update();
+   awayReset=true;
+   toast("Away for 5 seconds. Timer restarted!");
   }
  }
 });
 
-document.getElementById("human1").addEventListener("change",e=>{
- document.getElementById("human2").disabled = !e.target.checked;
- if(!e.target.checked){
-  document.getElementById("human2").checked = false;
- }
- checkVerification();
+// Verification
+const v1=document.getElementById("v1");
+const v2=document.getElementById("v2");
+const verify=document.getElementById("verify");
+
+v1.addEventListener("change",()=>{
+ v2.disabled=!v1.checked;
+ if(!v1.checked)v2.checked=false;
+ check();
 });
 
-document.getElementById("human2").addEventListener("change",checkVerification);
+v2.addEventListener("change",check);
 
-function checkVerification(){
- const a = document.getElementById("human1").checked;
- const b = document.getElementById("human2").checked;
-
- document.getElementById("verify").disabled = !(a && b);
+function check(){
+ verify.disabled=!(v1.checked&&v2.checked);
 }
 
-function finishVerification(){
- if(!timerFinished) return;
+function finish(){
+ if(!completed)return;
 
- document.getElementById("step3").classList.add("hidden");
- document.getElementById("step4").classList.remove("hidden");
+ show("s4");
 
- const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
- let random = "";
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ let key="";
 
  for(let i=0;i<20;i++){
-  random += chars[Math.floor(Math.random()*chars.length)];
+  key+=chars[Math.floor(Math.random()*chars.length)];
  }
 
- document.getElementById("key").textContent =
-  "DELTA-"+random.slice(0,10)+"-"+random.slice(10,20);
+ document.getElementById("key").textContent=
+ "LAMHUB-"+key.slice(0,10)+"-"+key.slice(10);
+
+ toast("Your demo key is ready!");
 }
 
-function copyKey(){
- const key = document.getElementById("key").textContent;
- navigator.clipboard.writeText(key).then(()=>{
-  alert("KEY COPIED SUCCESSFULLY!");
- }).catch(()=>{
-  alert("Please select and copy the key manually.");
- });
+async function copyKey(){
+ const key=document.getElementById("key").textContent;
+
+ try{
+  await navigator.clipboard.writeText(key);
+  toast("KEY COPIED SUCCESSFULLY!");
+ }catch(e){
+  toast("Please copy the key manually.");
+ }
 }
 </script>
 
