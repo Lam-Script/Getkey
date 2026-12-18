@@ -15,12 +15,12 @@ body{
              radial-gradient(ellipse 70% 50% at 85% 90%,rgba(99,102,241,.2),transparent 60%),
              linear-gradient(145deg,#040712,#081226);
 }
-.wrap{width:100%;max-width:480px}
-.header{text-align:center;margin-bottom:18px}
+.wrap{width:100%;max-width:490px}
+.header{text-align:center;margin-bottom:16px}
 .badge{
   display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;
   background:rgba(15,23,42,.7);border:1px solid rgba(56,189,248,.28);font-size:11px;
-  font-weight:800;letter-spacing:.14em;color:#94a3b8;margin-bottom:12px
+  font-weight:800;letter-spacing:.14em;color:#94a3b8;margin-bottom:10px
 }
 .dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981}
 h1{
@@ -28,67 +28,90 @@ h1{
   background:linear-gradient(95deg,#38bdf8,#818cf8,#22d3ee);-webkit-background-clip:text;color:transparent
 }
 .sub{font-size:11px;font-weight:700;letter-spacing:.2em;color:#64748b;margin-top:6px}
+.stepper{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;
+  background:rgba(10,18,36,.72);border:1px solid rgba(56,189,248,.22);border-radius:16px;padding:8px
+}
+.st-pill{
+  text-align:center;padding:7px 4px;border-radius:10px;border:1px solid transparent;
+  font-size:10px;font-weight:800;color:#64748b;transition:.2s
+}
+.st-pill b{display:block;font-size:11px;margin-bottom:1px}
+.st-pill.active{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.48);color:#38bdf8}
+.st-pill.done{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35);color:#34d399}
 .card{
-  background:rgba(10,18,36,.78);border:1px solid rgba(56,189,248,.25);border-radius:22px;
-  padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.6);backdrop-filter:blur(18px)
+  background:rgba(10,18,36,.8);border:1px solid rgba(56,189,248,.25);border-radius:22px;
+  padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.6);backdrop-filter:blur(18px)
 }
-.prog-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:8px;color:#cbd5e1}
-.prog-bar{height:8px;border-radius:99px;background:rgba(148,163,184,.16);overflow:hidden;margin-bottom:16px}
-.prog-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#818cf8,#10b981);transition:width .35s}
-.tasks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
-.task{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 14px;border-radius:14px;background:rgba(15,23,42,.7);
-  border:1px solid rgba(148,163,184,.18);transition:.2s
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.num{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(135deg,#0284c7,#6366f1);font-weight:900;font-size:14px;color:#fff
 }
-.task.running{border-color:rgba(56,189,248,.6);box-shadow:0 0 18px rgba(56,189,248,.12)}
-.task.done{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.09)}
-.t-info{min-width:0}
-.t-title{font-size:13px;font-weight:800;color:#f8fafc}
-.t-sub{font-size:11px;color:#94a3b8;margin-top:2px}
-.t-btn{
-  border:none;border-radius:10px;padding:9px 14px;font-size:11px;font-weight:800;color:#fff;
-  cursor:pointer;white-space:nowrap;flex-shrink:0;transition:.2s;
-  background:linear-gradient(110deg,#0284c7,#38bdf8)
-}
-.t-btn.discord{background:linear-gradient(110deg,#4752c4,#5865f2)}
-.t-btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
-.t-btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
-.t-btn.done{background:#10b981;opacity:1}
-.captcha-box{
-  padding:14px;border-radius:14px;background:rgba(15,23,42,.72);
+.h2{font-size:16px;font-weight:800;color:#f8fafc}
+.desc{font-size:12px;color:#94a3b8;margin-top:2px}
+.discord-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 14px;border-radius:14px;background:rgba(15,23,42,.72);
   border:1px solid rgba(148,163,184,.2);margin-bottom:14px
 }
-.captcha-title{font-size:12px;font-weight:800;color:#cbd5e1;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.pill{font-size:10px;padding:3px 9px;border-radius:99px;font-weight:800}
+.pill{font-size:10px;padding:3px 9px;border-radius:99px;font-weight:800;white-space:nowrap}
 .pill.wait{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
 .pill.ok{background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.35)}
-.human-row{
-  display:flex;align-items:center;gap:12px;padding:12px;border-radius:11px;
-  background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.25);cursor:pointer
+.btn-main,.btn-discord,.btn-sec{
+  width:100%;border:none;border-radius:13px;padding:13px;font-size:13px;font-weight:900;
+  letter-spacing:.03em;color:#fff;cursor:pointer;transition:.2s
 }
-.human-row input{width:20px;height:20px;accent-color:#10b981;cursor:pointer}
-.human-row span{font-size:13px;font-weight:700;color:#e2e8f0}
-.ts-wrap{display:flex;justify-content:center}
-.btn-main{
-  width:100%;border:none;border-radius:14px;padding:14px;font-size:13px;font-weight:900;
-  letter-spacing:.04em;color:#fff;cursor:pointer;transition:.2s;
-  background:linear-gradient(110deg,#0284c7,#38bdf8,#6366f1);
-  box-shadow:0 10px 28px rgba(56,189,248,.32)
+.btn-discord{background:linear-gradient(110deg,#4752c4,#5865f2);margin-bottom:10px;box-shadow:0 8px 24px rgba(88,101,242,.35)}
+.btn-main{background:linear-gradient(110deg,#0284c7,#38bdf8,#6366f1);box-shadow:0 10px 28px rgba(56,189,248,.3)}
+.btn-sec{background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.25);color:#e2e8f0;margin-top:8px}
+.btn-main:hover:not(:disabled),.btn-discord:hover{transform:translateY(-2px)}
+.btn-main:disabled{opacity:.38;cursor:not-allowed;box-shadow:none;transform:none}
+.prog-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:7px}
+.prog-bar{height:8px;border-radius:99px;background:rgba(148,163,184,.16);overflow:hidden;margin-bottom:14px}
+.prog-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#818cf8,#10b981);transition:width .35s}
+.tasks{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.task{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border-radius:13px;background:rgba(15,23,42,.72);
+  border:1px solid rgba(148,163,184,.18);transition:.2s
 }
-.btn-main:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
-.btn-main:hover:not(:disabled){transform:translateY(-2px)}
+.task.running{border-color:rgba(56,189,248,.6)}
+.task.done{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.09)}
+.t-title{font-size:12.5px;font-weight:800;color:#f8fafc}
+.t-sub{font-size:10.5px;color:#94a3b8;margin-top:2px}
+.t-btn{
+  border:none;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800;color:#fff;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;background:linear-gradient(110deg,#0284c7,#38bdf8)
+}
+.t-btn.partner{background:linear-gradient(110deg,#6366f1,#8b5cf6)}
+.t-btn.discord{background:linear-gradient(110deg,#4752c4,#5865f2)}
+.t-btn.done{background:#10b981}
+.t-btn:disabled{opacity:.7;cursor:not-allowed}
+.v-card{
+  padding:13px 14px;border-radius:13px;background:rgba(15,23,42,.74);
+  border:1px solid rgba(148,163,184,.2);margin-bottom:10px
+}
+.v-card.locked{opacity:.48}
+.v-card.done{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.09);opacity:1}
+.v-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:9px}
+.chk-row{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;
+  background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.24);cursor:pointer
+}
+.chk-row input{width:19px;height:19px;accent-color:#10b981;cursor:pointer}
+.chk-row input:disabled{cursor:not-allowed}
+.chk-row span{font-size:12.5px;font-weight:700;color:#e2e8f0}
+.ts-wrap{display:flex;justify-content:center;min-height:65px;align-items:center}
+.load-box{text-align:center;padding:18px 10px}
+.load-num{font-size:52px;font-weight:900;color:#38bdf8;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:6px}
 .key-box{
-  margin-top:16px;padding:16px;border-radius:16px;text-align:center;
+  padding:16px;border-radius:15px;text-align:center;margin:10px 0 14px;
   background:rgba(14,165,233,.09);border:1px dashed rgba(56,189,248,.55)
 }
 .key-val{
   font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:#38bdf8;
-  word-break:break-all;margin:8px 0 12px;user-select:all
-}
-.btn-sec{
-  width:100%;margin-top:8px;border:1px solid rgba(148,163,184,.25);border-radius:12px;
-  padding:11px;font-size:12px;font-weight:800;color:#e2e8f0;background:rgba(15,23,42,.7);cursor:pointer
+  word-break:break-all;margin-top:6px;user-select:all
 }
 .partner-card{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -96,30 +119,25 @@ h1{
   background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(56,189,248,.10));
   border:1px solid rgba(129,140,248,.35);transition:.2s
 }
-.partner-card:hover{
-  transform:translateY(-2px);border-color:rgba(56,189,248,.65);
-  box-shadow:0 10px 24px rgba(56,189,248,.16)
-}
+.partner-card:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.65)}
 .partner-tag{
-  display:inline-block;font-size:9px;font-weight:800;letter-spacing:.12em;
-  text-transform:uppercase;padding:2px 7px;border-radius:99px;
-  background:rgba(129,140,248,.22);color:#a5b4fc;margin-bottom:4px
+  display:inline-block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  padding:2px 7px;border-radius:99px;background:rgba(129,140,248,.22);color:#a5b4fc;margin-bottom:3px
 }
 .partner-name{font-size:13px;font-weight:800;color:#f8fafc}
 .partner-desc{font-size:11px;color:#94a3b8;margin-top:1px}
 .partner-go{
-  font-size:11px;font-weight:800;color:#38bdf8;white-space:nowrap;
-  padding:7px 12px;border-radius:9px;background:rgba(56,189,248,.14);
-  border:1px solid rgba(56,189,248,.32);flex-shrink:0
+  font-size:11px;font-weight:800;color:#38bdf8;white-space:nowrap;padding:7px 11px;
+  border-radius:9px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.32);flex-shrink:0
 }
 .hidden{display:none!important}
 .toast{
-  position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-100px);
+  position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-100px);
   background:#0f172a;border:1px solid rgba(56,189,248,.4);color:#f8fafc;
   padding:10px 18px;border-radius:12px;font-size:12px;font-weight:700;z-index:99;transition:.3s
 }
 .toast.show{transform:translateX(-50%) translateY(0)}
-footer{text-align:center;font-size:11px;color:#64748b;margin-top:16px}
+footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
 </style>
 </head>
 <body>
@@ -132,36 +150,118 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:16px}
     <div class="sub">BY LAM HUB OFFICIAL • VIP EDITION</div>
   </header>
 
+  <nav class="stepper">
+    <div class="st-pill active" id="p1"><b>01</b>Discord</div>
+    <div class="st-pill" id="p2"><b>02</b>4 Link</div>
+    <div class="st-pill" id="p3"><b>03</b>Rô bốt</div>
+    <div class="st-pill" id="p4"><b>04</b>Key</div>
+  </nav>
+
   <section class="card">
-    <div class="prog-head">
-      <span>Hoàn thành 4 bước (có thể bấm cùng lúc)</span>
-      <span id="progText">0/4</span>
-    </div>
-    <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
-
-    <div class="tasks" id="taskList"></div>
-
-    <div class="captcha-box">
-      <div class="captcha-title">
-        <span>Xác minh bạn không phải là rô bốt</span>
-        <span id="captchaPill" class="pill wait">Chưa xác minh</span>
+    <!-- TAB 1: THAM GIA DISCORD -->
+    <div id="s1">
+      <div class="step-head">
+        <div class="num">01</div>
+        <div>
+          <div class="h2">Tham gia Discord LAM HUB</div>
+          <div class="desc">Bắt buộc mở Discord để tiếp tục sang Tab 2</div>
+        </div>
       </div>
-      <div id="turnstileBox" class="ts-wrap hidden"><div id="turnstileWidget"></div></div>
-      <label id="fallbackHuman" class="human-row">
-        <input type="checkbox" id="chkHuman">
-        <span>Tôi không phải là rô bốt (Chế độ Demo)</span>
-      </label>
+      <div class="discord-box">
+        <div>
+          <div class="t-title">LAM HUB Community</div>
+          <div class="t-sub">Update script, hỗ trợ PC &amp; Mobile</div>
+        </div>
+        <span id="joinBadge" class="pill wait">Chưa mở</span>
+      </div>
+      <button id="btnJoin" class="btn-discord">✦ MỞ DISCORD SERVER ↗</button>
+      <button id="btnToTab2" class="btn-main" disabled>TÔI ĐÃ THAM GIA DISCORD →</button>
     </div>
 
-    <button id="btnGetKey" class="btn-main" disabled>🔓 NHẬN KEY LAM HUB</button>
-
-    <div id="keyPanel" class="key-box hidden">
-      <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:.12em">✓ XÁC MINH THÀNH CÔNG</div>
-      <div id="keyText" class="key-val"></div>
-      <button id="btnCopy" class="btn-main">SAO CHÉP KEY</button>
-      <button id="btnReset" class="btn-sec">LẤY KEY MỚI</button>
+    <!-- TAB 2: 4 NÚT CHUYỂN HƯỚNG (45s, 50s, 60s, 90s) -->
+    <div id="s2" class="hidden">
+      <div class="step-head">
+        <div class="num">02</div>
+        <div>
+          <div class="h2">Hoàn thành 4 liên kết</div>
+          <div class="desc">Có thể bấm mở cả 4 nút cùng lúc để chạy song song</div>
+        </div>
+      </div>
+      <div class="prog-head">
+        <span>Tiến độ hoàn thành</span>
+        <span id="progText">0/4</span>
+      </div>
+      <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
+      <div class="tasks" id="taskList"></div>
+      <button id="btnToTab3" class="btn-main" disabled>TIẾP TỤC XÁC MINH RÔ BỐT →</button>
     </div>
 
+    <!-- TAB 3: XÁC MINH KHÔNG PHẢI RÔ BỐT (2 LẦN NỐI TIẾP, KHÓA 1 CHIỀU) -->
+    <div id="s3" class="hidden">
+      <div class="step-head">
+        <div class="num">03</div>
+        <div>
+          <div class="h2">Xác minh không phải rô bốt</div>
+          <div class="desc">Hoàn tất đủ 2 lần xác minh liên tiếp để mở Tab cuối</div>
+        </div>
+      </div>
+
+      <!-- LẦN 1 -->
+      <div class="v-card" id="vCard1">
+        <div class="v-top">
+          <span>Xác minh rô bốt • Lần 1/2</span>
+          <span id="vPill1" class="pill wait">Chưa xong</span>
+        </div>
+        <div id="tsWrap1" class="ts-wrap hidden"><div id="ts1"></div></div>
+        <label id="fb1" class="chk-row">
+          <input type="checkbox" id="chk1">
+          <span>Tôi không phải là rô bốt (Lần 1)</span>
+        </label>
+      </div>
+
+      <!-- LẦN 2 -->
+      <div class="v-card locked" id="vCard2">
+        <div class="v-top">
+          <span>Xác minh rô bốt • Lần 2/2</span>
+          <span id="vPill2" class="pill wait">Đang khóa</span>
+        </div>
+        <div id="tsWrap2" class="ts-wrap hidden"><div id="ts2"></div></div>
+        <label id="fb2" class="chk-row">
+          <input type="checkbox" id="chk2" disabled>
+          <span>Tôi xác nhận lại không phải là rô bốt (Lần 2)</span>
+        </label>
+      </div>
+
+      <button id="btnToTab4" class="btn-main" disabled>HOÀN TẤT &amp; TẢI KEY (15s) →</button>
+    </div>
+
+    <!-- TAB 4: ĐỢI 15S LOAD KEY -> NHẬN KEY -->
+    <div id="s4" class="hidden">
+      <div class="step-head">
+        <div class="num">04</div>
+        <div>
+          <div class="h2">Nhận Key LAM HUB</div>
+          <div class="desc">Đang tạo và bảo mật access key cho bạn</div>
+        </div>
+      </div>
+
+      <div id="loadPanel" class="load-box">
+        <div id="loadSec" class="load-num">15</div>
+        <div class="desc" id="loadMsg" style="margin-bottom:12px">Đang tải key, vui lòng chờ 15 giây...</div>
+        <div class="prog-bar"><div id="loadFill" class="prog-fill"></div></div>
+      </div>
+
+      <div id="keyPanel" class="hidden">
+        <div class="key-box">
+          <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:.12em">✓ KEY ĐÃ SẴN SÀNG</div>
+          <div id="keyText" class="key-val"></div>
+        </div>
+        <button id="btnCopy" class="btn-main">SAO CHÉP KEY</button>
+        <button id="btnReset" class="btn-sec">LẤY KEY MỚI</button>
+      </div>
+    </div>
+
+    <!-- THẺ ĐỐI TÁC (GỌN ĐẸP, KHÔNG POP-UP) -->
     <a class="partner-card" href="https://datthangmeomeo1.github.io/devx.code.net/" target="_blank" rel="noopener noreferrer">
       <div style="min-width:0">
         <span class="partner-tag">✦ Đối tác • Tài trợ</span>
@@ -172,66 +272,91 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:16px}
     </a>
   </section>
 
-  <footer>GET KEY BY LAM HUB • v4.5</footer>
+  <footer>GET KEY BY LAM HUB • v5.0</footer>
 </main>
 
 <script>
+// ====== CẤU HÌNH ======
 const DISCORD_URL = "https://discord.gg/3HDv2SKzR";
+const PARTNER_URL = "https://datthangmeomeo1.github.io/devx.code.net/";
 const TURNSTILE_SITE_KEY = ""; // Dán Site Key công khai Cloudflare Turnstile vào đây (khi có)
 const WORKER_API_URL = "";     // Dán URL Cloudflare Worker vào đây (khi có)
+const KEY_LOAD_SECONDS = 15;
 
+// Tab 2: 4 liên kết (Discord + Đối tác) với thời gian 45s, 50s, 60s, 90s
 const TASKS = [
-  { id: 0, title: "Bước 1 • Tham gia Discord", sub: "Mở server cộng đồng LAM HUB", btn: "Mở Discord", url: DISCORD_URL, wait: 8, isDiscord: true },
-  { id: 1, title: "Bước 2 • Xác nhận chuyển hướng 1", sub: "Mở tab xác nhận nhanh", btn: "Thực hiện", url: DISCORD_URL, wait: 12 },
-  { id: 2, title: "Bước 3 • Xác nhận chuyển hướng 2", sub: "Mở tab xác nhận nhanh", btn: "Thực hiện", url: DISCORD_URL, wait: 15 },
-  { id: 3, title: "Bước 4 • Xác nhận chuyển hướng 3", sub: "Mở tab xác nhận cuối", btn: "Thực hiện", url: DISCORD_URL, wait: 10 },
+  { title: "1. Mở Discord LAM HUB", sub: "Chuyển hướng cộng đồng", btn: "Mở (45s)", url: DISCORD_URL, wait: 45, cls: "discord" },
+  { title: "2. Ghé thăm DevX.Code.Net", sub: "Đối tác LAM HUB", btn: "Mở (50s)", url: PARTNER_URL, wait: 50, cls: "partner" },
+  { title: "3. Xác nhận cộng đồng LAM HUB", sub: "Chuyển hướng Discord", btn: "Mở (60s)", url: DISCORD_URL, wait: 60, cls: "discord" },
+  { title: "4. Khám phá đối tác DevX", sub: "Đối tác LAM HUB", btn: "Mở (90s)", url: PARTNER_URL, wait: 90, cls: "partner" }
 ];
 
-const state = TASKS.map(t => ({
-  done: false, running: false, left: t.wait, lastWall: 0, lastPerf: 0, timer: null
-}));
-
-let sessionToken = "", turnstileToken = "", turnstileOk = false, widgetId = null;
+let joined = false;
+let taskState = TASKS.map(t => ({ done: false, running: false, left: t.wait, lastW: 0, lastP: 0, timer: null }));
+let v1Done = false, v2Done = false;
+let tsToken1 = "", tsToken2 = "", tsId1 = null, tsId2 = null;
+let sessionToken = "", loadTimer = null;
 
 function toast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove("show"), 2500);
+  el._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function showTab(n) {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById("s" + i).classList.toggle("hidden", i !== n);
+    const p = document.getElementById("p" + i);
+    p.className = "st-pill" + (i === n ? " active" : i < n ? " done" : "");
+  }
 }
 
 async function startServerSession() {
   if (!WORKER_API_URL) return;
   try {
-    const res = await fetch(WORKER_API_URL.replace(/\/+$/, "") + "/start", { method: "POST" });
-    const data = await res.json();
-    if (res.ok && data.sessionToken) sessionToken = data.sessionToken;
+    const r = await fetch(WORKER_API_URL.replace(/\/+$/, "") + "/start", { method: "POST" });
+    const d = await r.json();
+    if (r.ok && d.sessionToken) sessionToken = d.sessionToken;
   } catch (e) {}
 }
 
-function updateOverall() {
-  const doneCount = state.filter(s => s.done).length;
-  document.getElementById("progText").textContent = `${doneCount}/${TASKS.length}`;
-  document.getElementById("progFill").style.width = `${(doneCount / TASKS.length) * 100}%`;
-  document.getElementById("btnGetKey").disabled = !(doneCount === TASKS.length && turnstileOk);
-}
+// ===== TAB 1 =====
+document.getElementById("btnJoin").addEventListener("click", () => {
+  joined = true;
+  window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
+  document.getElementById("btnToTab2").disabled = false;
+  const b = document.getElementById("joinBadge");
+  b.textContent = "Đã mở ✓"; b.className = "pill ok";
+  toast("Đã mở Discord! Bấm tiếp tục sang Tab 2.");
+});
 
+document.getElementById("btnToTab2").addEventListener("click", () => {
+  if (!joined) return;
+  showTab(2);
+  renderTasks();
+  startServerSession();
+});
+
+// ===== TAB 2 =====
 function renderTasks() {
   const list = document.getElementById("taskList");
   list.innerHTML = "";
+  let doneCount = 0;
+
   TASKS.forEach((t, i) => {
-    const st = state[i];
+    const st = taskState[i];
+    if (st.done) doneCount++;
     const row = document.createElement("div");
     row.className = "task" + (st.done ? " done" : st.running ? " running" : "");
 
     const info = document.createElement("div");
-    info.className = "t-info";
     info.innerHTML = `<div class="t-title">${t.title}</div>
-      <div class="t-sub">${st.done ? "Đã hoàn thành ✓" : st.running ? `Đang xác nhận... còn ${st.left}s` : t.sub}</div>`;
+      <div class="t-sub">${st.done ? "Đã hoàn thành ✓" : st.running ? `Đang đếm ngược... còn ${st.left}s` : t.sub}</div>`;
 
     const btn = document.createElement("button");
-    btn.className = "t-btn" + (t.isDiscord && !st.done ? " discord" : "") + (st.done ? " done" : "");
+    btn.className = "t-btn " + (st.done ? "done" : t.cls);
     btn.textContent = st.done ? "Xong ✓" : st.running ? `${st.left}s` : t.btn;
     btn.disabled = st.done || st.running;
     btn.addEventListener("click", () => runTask(i));
@@ -239,70 +364,160 @@ function renderTasks() {
     row.append(info, btn);
     list.appendChild(row);
   });
-  updateOverall();
+
+  document.getElementById("progText").textContent = `${doneCount}/4`;
+  document.getElementById("progFill").style.width = `${(doneCount / 4) * 100}%`;
+  document.getElementById("btnToTab3").disabled = doneCount < 4;
 }
 
 function runTask(i) {
-  const t = TASKS[i], st = state[i];
+  const t = TASKS[i], st = taskState[i];
   if (st.done || st.running) return;
   window.open(t.url, "_blank", "noopener,noreferrer");
   st.running = true; st.left = t.wait;
-  st.lastWall = Date.now(); st.lastPerf = performance.now();
+  st.lastW = Date.now(); st.lastP = performance.now();
   renderTasks();
-  toast(`Đã mở ${t.title} — đang xác nhận...`);
+  toast(`Đã mở ${t.title} — đang đếm ${t.wait}s!`);
 
   clearInterval(st.timer);
   st.timer = setInterval(() => {
-    const nowW = Date.now(), nowP = performance.now();
-    if (Math.abs((nowW - st.lastWall) - (nowP - st.lastPerf)) > 3000) {
-      st.left = t.wait; st.lastWall = nowW; st.lastPerf = nowP;
-      toast("Phát hiện lệch đồng hồ! Đã reset bước này.");
-      renderTasks();
-      return;
+    const nw = Date.now(), np = performance.now();
+    // Anti-cheat: phát hiện tua đồng hồ bất thường
+    if (Math.abs((nw - st.lastW) - (np - st.lastP)) > 3500) {
+      st.left = t.wait; st.lastW = nw; st.lastP = np;
+      toast("Phát hiện lệch đồng hồ! Đã reset mục này.");
+      renderTasks(); return;
     }
-    st.lastWall = nowW; st.lastPerf = nowP;
+    st.lastW = nw; st.lastP = np;
     st.left--;
     if (st.left <= 0) {
       clearInterval(st.timer);
       st.running = false; st.done = true;
-      toast(`${t.title} hoàn tất!`);
+      toast(`Hoàn thành: ${t.title}`);
     }
     renderTasks();
   }, 1000);
 }
 
-function setCaptchaStatus(ok, text) {
-  turnstileOk = ok;
-  const pill = document.getElementById("captchaPill");
-  pill.textContent = text;
-  pill.className = "pill " + (ok ? "ok" : "wait");
-  updateOverall();
+document.getElementById("btnToTab3").addEventListener("click", () => {
+  if (taskState.some(s => !s.done)) return;
+  showTab(3);
+  initRobotChecks();
+});
+
+// ===== TAB 3: XÁC MINH RÔ BỐT 2 LẦN (KHÓA 1 CHIỀU) =====
+function updateVerifyBtn() {
+  document.getElementById("btnToTab4").disabled = !(v1Done && v2Done);
 }
 
-function initCaptcha() {
-  const tsBox = document.getElementById("turnstileBox");
-  const fb = document.getElementById("fallbackHuman");
+function lockCheck1() {
+  v1Done = true;
+  const c1 = document.getElementById("vCard1");
+  c1.classList.add("done");
+  const p1 = document.getElementById("vPill1");
+  p1.textContent = "Đã xong ✓"; p1.className = "pill ok";
+  const chk1 = document.getElementById("chk1");
+  chk1.checked = true; chk1.disabled = true;
+
+  // Mở khóa lần 2
+  const c2 = document.getElementById("vCard2");
+  c2.classList.remove("locked");
+  const p2 = document.getElementById("vPill2");
+  p2.textContent = "Chờ xác minh"; p2.className = "pill wait";
+
   if (TURNSTILE_SITE_KEY) {
-    tsBox.classList.remove("hidden"); fb.classList.add("hidden");
-    const renderTs = () => {
-      if (window.turnstile && typeof window.turnstile.render === "function") {
-        if (widgetId !== null) { try { window.turnstile.reset(widgetId); } catch (e) {} return; }
-        widgetId = window.turnstile.render("#turnstileWidget", {
-          sitekey: TURNSTILE_SITE_KEY, theme: "dark",
-          callback: tok => { turnstileToken = tok; setCaptchaStatus(true, "Đã xác minh ✓"); },
-          "expired-callback": () => { turnstileToken = ""; setCaptchaStatus(false, "Hết hạn, thử lại"); }
-        });
-      } else { setTimeout(renderTs, 300); }
-    };
-    renderTs();
+    renderTurnstileWidget("#ts2", 2);
   } else {
-    tsBox.classList.add("hidden"); fb.classList.remove("hidden");
-    document.getElementById("chkHuman").addEventListener("change", e => {
-      setCaptchaStatus(e.target.checked, e.target.checked ? "Đã xác nhận (Demo)" : "Chưa xác minh");
-    });
+    document.getElementById("chk2").disabled = false;
+  }
+  toast("Xong lần 1/2! Tiếp tục xác minh lần 2.");
+  updateVerifyBtn();
+}
+
+function lockCheck2() {
+  v2Done = true;
+  const c2 = document.getElementById("vCard2");
+  c2.classList.add("done");
+  const p2 = document.getElementById("vPill2");
+  p2.textContent = "Đã xong ✓"; p2.className = "pill ok";
+  const chk2 = document.getElementById("chk2");
+  chk2.checked = true; chk2.disabled = true;
+  toast("Đã xác minh đủ 2/2! Bấm tải key.");
+  updateVerifyBtn();
+}
+
+function renderTurnstileWidget(selector, num) {
+  const wrap = document.getElementById("tsWrap" + num);
+  const fb = document.getElementById("fb" + num);
+  wrap.classList.remove("hidden");
+  fb.classList.add("hidden");
+
+  let tries = 0;
+  const waitApi = () => {
+    if (window.turnstile && typeof window.turnstile.render === "function") {
+      const existing = num === 1 ? tsId1 : tsId2;
+      if (existing !== null) {
+        try { window.turnstile.reset(existing); } catch (e) {}
+        return;
+      }
+      const wid = window.turnstile.render(selector, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: "dark",
+        callback: tok => {
+          if (num === 1 && !v1Done) { tsToken1 = tok; lockCheck1(); }
+          if (num === 2 && !v2Done) { tsToken2 = tok; lockCheck2(); }
+        },
+        "error-callback": () => {
+          document.getElementById("vPill" + num).textContent = "Lỗi tải CAPTCHA";
+        },
+        "expired-callback": () => {
+          document.getElementById("vPill" + num).textContent = "Hết hạn, thử lại";
+        }
+      });
+      if (num === 1) tsId1 = wid; else tsId2 = wid;
+    } else if (tries++ < 25) {
+      setTimeout(waitApi, 300);
+    } else {
+      // Nếu script Cloudflare bị chặn mạng -> báo rõ lỗi, không bật bậy nút
+      wrap.innerHTML = `<span style="font-size:11px;color:#fb7185;font-weight:700">Không tải được Cloudflare Turnstile. Vui lòng tắt AdBlock rồi tải lại trang.</span>`;
+      document.getElementById("vPill" + num).textContent = "Bị chặn";
+    }
+  };
+  waitApi();
+}
+
+function initRobotChecks() {
+  updateVerifyBtn();
+  if (TURNSTILE_SITE_KEY) {
+    renderTurnstileWidget("#ts1", 1);
+    document.getElementById("tsWrap2").classList.add("hidden");
+    document.getElementById("fb2").classList.add("hidden");
+  } else {
+    document.getElementById("tsWrap1").classList.add("hidden");
+    document.getElementById("tsWrap2").classList.add("hidden");
+    document.getElementById("fb1").classList.remove("hidden");
+    document.getElementById("fb2").classList.remove("hidden");
   }
 }
 
+document.getElementById("chk1").addEventListener("change", e => {
+  if (e.target.checked && !v1Done) lockCheck1();
+  else e.target.checked = v1Done;
+});
+
+document.getElementById("chk2").addEventListener("change", e => {
+  if (!v1Done) { e.target.checked = false; return; }
+  if (e.target.checked && !v2Done) lockCheck2();
+  else e.target.checked = v2Done;
+});
+
+document.getElementById("btnToTab4").addEventListener("click", () => {
+  if (!(v1Done && v2Done)) return;
+  showTab(4);
+  startKeyLoading();
+});
+
+// ===== TAB 4: ĐỢI 15S LOAD KEY =====
 function makeDemoKey() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const arr = crypto.getRandomValues(new Uint32Array(20));
@@ -310,33 +525,52 @@ function makeDemoKey() {
   return `LAMHUB-${raw.slice(0, 10)}-${raw.slice(10)}`;
 }
 
-document.getElementById("btnGetKey").addEventListener("click", async () => {
-  const btn = document.getElementById("btnGetKey");
-  btn.disabled = true;
-  let finalKey = "";
-  if (WORKER_API_URL && TURNSTILE_SITE_KEY) {
-    try {
-      const res = await fetch(WORKER_API_URL.replace(/\/+$/, "") + "/claim", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionToken, turnstileToken })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.key) {
-        toast(data.error || "Xác minh server thất bại!");
-        btn.disabled = false; return;
+function startKeyLoading() {
+  let left = KEY_LOAD_SECONDS;
+  document.getElementById("loadPanel").classList.remove("hidden");
+  document.getElementById("keyPanel").classList.add("hidden");
+  document.getElementById("loadSec").textContent = left;
+  document.getElementById("loadFill").style.width = "0%";
+  document.getElementById("loadMsg").textContent = `Đang tải key, vui lòng chờ ${left} giây...`;
+
+  clearInterval(loadTimer);
+  loadTimer = setInterval(async () => {
+    left--;
+    const pct = Math.round(((KEY_LOAD_SECONDS - Math.max(0, left)) / KEY_LOAD_SECONDS) * 100);
+    document.getElementById("loadSec").textContent = Math.max(0, left);
+    document.getElementById("loadFill").style.width = pct + "%";
+    document.getElementById("loadMsg").textContent = left > 0 ? `Đang tải key, vui lòng chờ ${left} giây...` : "Đang hoàn tất xác thực...";
+
+    if (left <= 0) {
+      clearInterval(loadTimer);
+      let finalKey = "";
+      if (WORKER_API_URL && TURNSTILE_SITE_KEY) {
+        try {
+          const r = await fetch(WORKER_API_URL.replace(/\/+$/, "") + "/claim", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sessionToken, turnstileToken: tsToken2 || tsToken1 })
+          });
+          const d = await r.json();
+          if (!r.ok || !d.key) {
+            document.getElementById("loadMsg").textContent = d.error || "Xác thực server thất bại!";
+            return;
+          }
+          finalKey = d.key;
+        } catch (e) {
+          document.getElementById("loadMsg").textContent = "Lỗi kết nối server xác minh!";
+          return;
+        }
+      } else {
+        finalKey = makeDemoKey();
       }
-      finalKey = data.key;
-    } catch (e) {
-      toast("Lỗi kết nối server xác minh!");
-      btn.disabled = false; return;
+      document.getElementById("keyText").textContent = finalKey;
+      document.getElementById("loadPanel").classList.add("hidden");
+      document.getElementById("keyPanel").classList.remove("hidden");
+      toast("Key LAM HUB đã sẵn sàng!");
     }
-  } else {
-    finalKey = makeDemoKey();
-  }
-  document.getElementById("keyText").textContent = finalKey;
-  document.getElementById("keyPanel").classList.remove("hidden");
-  toast("Key đã sẵn sàng!");
-});
+  }, 1000);
+}
 
 document.getElementById("btnCopy").addEventListener("click", async () => {
   const k = document.getElementById("keyText").textContent;
@@ -352,19 +586,21 @@ document.getElementById("btnCopy").addEventListener("click", async () => {
 });
 
 document.getElementById("btnReset").addEventListener("click", () => {
-  state.forEach((s, i) => { clearInterval(s.timer); s.done = false; s.running = false; s.left = TASKS[i].wait; });
-  turnstileToken = "";
-  const chk = document.getElementById("chkHuman");
-  if (chk) chk.checked = false;
-  setCaptchaStatus(false, "Chưa xác minh");
-  if (widgetId !== null && window.turnstile) { try { window.turnstile.reset(widgetId); } catch (e) {} }
-  document.getElementById("keyPanel").classList.add("hidden");
-  renderTasks(); startServerSession();
+  clearInterval(loadTimer);
+  taskState.forEach((s, i) => { clearInterval(s.timer); s.done = false; s.running = false; s.left = TASKS[i].wait; });
+  joined = false; v1Done = false; v2Done = false; tsToken1 = ""; tsToken2 = "";
+  document.getElementById("btnToTab2").disabled = true;
+  document.getElementById("joinBadge").textContent = "Chưa mở";
+  document.getElementById("joinBadge").className = "pill wait";
+  document.getElementById("chk1").checked = false; document.getElementById("chk1").disabled = false;
+  document.getElementById("chk2").checked = false; document.getElementById("chk2").disabled = true;
+  document.getElementById("vCard1").classList.remove("done");
+  document.getElementById("vCard2").className = "v-card locked";
+  document.getElementById("vPill1").textContent = "Chưa xong"; document.getElementById("vPill1").className = "pill wait";
+  document.getElementById("vPill2").textContent = "Đang khóa"; document.getElementById("vPill2").className = "pill wait";
+  document.getElementById("btnToTab4").disabled = true;
+  showTab(1);
 });
-
-renderTasks();
-initCaptcha();
-startServerSession();
 </script>
 </body>
 </html>
