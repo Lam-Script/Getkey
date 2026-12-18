@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DELTA KEY SYSTEM</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 50% 0%,#38116d 0%,transparent 55%),
+ #080811;
+ color:white;
+ font-family:Inter,Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:25px 12px;
+}
+
+.container{
+ width:100%;
+ max-width:470px;
+}
+
+.header{text-align:center;margin-bottom:25px}
+
+.logo{
+ font-family:Orbitron;
+ font-size:34px;
+ font-weight:900;
+ color:#c18aff;
+ text-shadow:0 0 20px #a34cff;
+ letter-spacing:3px;
+}
+
+.subtitle{
+ color:#aaa0c5;
+ font-size:12px;
+ letter-spacing:4px;
+ margin-top:9px;
+}
+
+.status{
+ display:inline-block;
+ margin-top:15px;
+ padding:7px 14px;
+ border:1px solid #7136aa;
+ border-radius:30px;
+ color:#c99aff;
+ font-size:11px;
+}
+
+.card{
+ background:linear-gradient(145deg,#171322,#100d19);
+ border:1px solid #503078;
+ border-radius:19px;
+ padding:23px;
+ margin-bottom:15px;
+ box-shadow:0 0 30px #7927b51c;
+}
+
+.step{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:17px;
+}
+
+.number{
+ width:34px;
+ height:34px;
+ border-radius:10px;
+ background:#7438a8;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-weight:800;
+}
+
+.step-title{font-weight:800;font-size:15px}
+.step-desc{font-size:11px;color:#958ca9;margin-top:4px}
+
+button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(90deg,#8535dc,#bd55f5);
+ color:white;
+ font-weight:800;
+ cursor:pointer;
+ font-size:13px;
+ transition:.2s;
+}
+
+button:hover{
+ transform:translateY(-2px);
+ box-shadow:0 0 20px #a64dff70;
+}
+
+button:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+ transform:none;
+ box-shadow:none;
+}
+
+.discord{background:linear-gradient(90deg,#475de7,#7289da)}
+
+.small{
+ font-size:11px;
+ color:#958ca9;
+ line-height:1.7;
+ margin-top:12px;
+}
+
+.timer{
+ font-family:Orbitron;
+ font-size:40px;
+ color:#c58aff;
+ text-align:center;
+ margin:20px 0;
+ text-shadow:0 0 20px #a34cff;
+}
+
+.progress{
+ height:7px;
+ background:#30263e;
+ border-radius:20px;
+ overflow:hidden;
+ margin:15px 0;
+}
+
+.bar{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#8236de,#e17cff);
+ transition:width .3s;
+}
+
+.challenge{
+ border:1px solid #57406f;
+ padding:15px;
+ border-radius:12px;
+ margin-bottom:12px;
+ background:#171323;
+}
+
+.check{
+ display:flex;
+ gap:12px;
+ align-items:center;
+ cursor:pointer;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.check input{
+ accent-color:#b45aff;
+ width:18px;
+ height:18px;
+}
+
+.hidden{display:none!important}
+
+.keybox{
+ background:#090711;
+ border:1px dashed #b66cff;
+ border-radius:12px;
+ padding:18px 10px;
+ text-align:center;
+ font-family:Orbitron;
+ font-size:17px;
+ color:#d9a6ff;
+ overflow-wrap:anywhere;
+ margin:15px 0;
+}
+
+.success{
+ color:#8effbd;
+ text-align:center;
+ font-weight:800;
+ font-size:13px;
+}
+
+.footer{
+ text-align:center;
+ color:#655d76;
+ font-size:10px;
+ margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+ <div class="header">
+  <div class="logo">DELTA</div>
+  <div class="subtitle">PREMIUM KEY SYSTEM</div>
+  <div class="status">● SYSTEM ONLINE</div>
+ </div>
+
+ <!-- STEP 1 -->
+ <section class="card" id="step1">
+  <div class="step">
+   <div class="number">01</div>
+   <div>
+    <div class="step-title">JOIN OUR DISCORD</div>
+    <div class="step-desc">Tham gia cộng đồng để tiếp tục</div>
+   </div>
+  </div>
+
+  <button class="discord" onclick="joinDiscord()">
+   ✦ JOIN DISCORD SERVER
+  </button>
+
+  <p class="small">
+   Hãy tham gia Discord trước khi tiếp tục.
+   Sau khi tham gia, quay lại trang này và xác nhận.
+  </p>
+
+  <button id="joined" disabled onclick="startTimer()">
+   I'VE JOINED
+  </button>
+ </section>
+
+ <!-- STEP 2 -->
+ <section class="card hidden" id="step2">
+  <div class="step">
+   <div class="number">02</div>
+   <div>
+    <div class="step-title">SECURITY WAIT</div>
+    <div class="step-desc">Vui lòng chờ để mở khóa bước tiếp theo</div>
+   </div>
+  </div>
+
+  <div class="timer" id="timer">60</div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <p class="small" id="timerStatus">
+   Đang xác nhận thời gian...
+  </p>
+
+  <p class="small">
+   ⚠️ Nếu rời trang liên tục từ 5 giây, bộ đếm sẽ đặt lại.
+  </p>
+ </section>
+
+ <!-- STEP 3 -->
+ <section class="card hidden" id="step3">
+  <div class="step">
+   <div class="number">03</div>
+   <div>
+    <div class="step-title">HUMAN VERIFICATION</div>
+    <div class="step-desc">Hoàn thành 2 bước xác nhận người dùng</div>
+   </div>
+  </div>
+
+  <div class="challenge">
+   <label class="check">
+    <input type="checkbox" id="human1">
+    Tôi xác nhận mình là người dùng thật.
+   </label>
+  </div>
+
+  <div class="challenge">
+   <label class="check">
+    <input type="checkbox" id="human2" disabled>
+    Tôi đồng ý tiếp tục và không phải bot tự động.
+   </label>
+  </div>
+
+  <button id="verify" disabled onclick="finishVerification()">
+   VERIFY NOW
+  </button>
+ </section>
+
+ <!-- STEP 4 -->
+ <section class="card hidden" id="step4">
+  <div class="success">✓ VERIFICATION COMPLETED</div>
+
+  <div class="step" style="margin-top:20px">
+   <div class="number">04</div>
+   <div>
+    <div class="step-title">YOUR PREMIUM KEY</div>
+    <div class="step-desc">Key demo được tạo ngẫu nhiên</div>
+   </div>
+  </div>
+
+  <div class="keybox" id="key">GENERATING...</div>
+
+  <button onclick="copyKey()">COPY KEY</button>
+
+  <p class="small" style="text-align:center">
+   Save your key somewhere safe!
+  </p>
+ </section>
+
+ <div class="footer">
+  DELTA KEY SYSTEM © 2026<br>
+  PREMIUM ACCESS • DEMO VERSION
+ </div>
+
+</div>
+
+<script>
+const discordURL = "https://discord.gg/3HDv2SKzR";
+
+let seconds = 60;
+let interval = null;
+let hiddenSince = null;
+let timerFinished = false;
+let discordClicked = false;
+
+function joinDiscord(){
+ discordClicked = true;
+ window.open(discordURL, "_blank");
+ document.getElementById("joined").disabled = false;
+}
+
+function startTimer(){
+ if(!discordClicked) return;
+
+ document.getElementById("step1").classList.add("hidden");
+ document.getElementById("step2").classList.remove("hidden");
+
+ seconds = 60;
+ timerFinished = false;
+
+ updateTimer();
+
+ clearInterval(interval);
+
+ interval = setInterval(()=>{
+  if(document.hidden) return;
+
+  seconds--;
+
+  updateTimer();
+
+  if(seconds <= 0){
+   clearInterval(interval);
+   timerFinished = true;
+   document.getElementById("timerStatus").textContent =
+    "✓ Timer completed! You can continue.";
+   document.getElementById("step2").classList.add("hidden");
+   document.getElementById("step3").classList.remove("hidden");
+  }
+ },1000);
+}
+
+function updateTimer(){
+ document.getElementById("timer").textContent = seconds;
+ document.getElementById("bar").style.width =
+  ((60-seconds)/60*100)+"%";
+ document.getElementById("timerStatus").textContent =
+  "Please wait... "+seconds+" seconds remaining";
+}
+
+// Kiểm tra việc rời tab
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  hiddenSince = Date.now();
+ }else if(hiddenSince !== null){
+  const away = (Date.now()-hiddenSince)/1000;
+  hiddenSince = null;
+
+  if(away >= 5 && !timerFinished){
+   seconds = 60;
+   updateTimer();
+   document.getElementById("timerStatus").textContent =
+    "⚠ You were away for 5 seconds. Timer restarted.";
+  }
+ }
+});
+
+document.getElementById("human1").addEventListener("change",e=>{
+ document.getElementById("human2").disabled = !e.target.checked;
+ if(!e.target.checked){
+  document.getElementById("human2").checked = false;
+ }
+ checkVerification();
+});
+
+document.getElementById("human2").addEventListener("change",checkVerification);
+
+function checkVerification(){
+ const a = document.getElementById("human1").checked;
+ const b = document.getElementById("human2").checked;
+
+ document.getElementById("verify").disabled = !(a && b);
+}
+
+function finishVerification(){
+ if(!timerFinished) return;
+
+ document.getElementById("step3").classList.add("hidden");
+ document.getElementById("step4").classList.remove("hidden");
+
+ const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+ let random = "";
+
+ for(let i=0;i<20;i++){
+  random += chars[Math.floor(Math.random()*chars.length)];
+ }
+
+ document.getElementById("key").textContent =
+  "DELTA-"+random.slice(0,10)+"-"+random.slice(10,20);
+}
+
+function copyKey(){
+ const key = document.getElementById("key").textContent;
+ navigator.clipboard.writeText(key).then(()=>{
+  alert("KEY COPIED SUCCESSFULLY!");
+ }).catch(()=>{
+  alert("Please select and copy the key manually.");
+ });
+}
+</script>
+
+</body>
+</html>
