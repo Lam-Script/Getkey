@@ -17,7 +17,7 @@ body{
 }
 .sfx-btn{
   position:fixed;top:14px;right:14px;z-index:50;border:1px solid rgba(56,189,248,.3);
-  background:rgba(10,18,36,.8);color:#e2e8f0;border-radius:11px;width:38px;height:38px;
+  background:rgba(10,18,36,.82);color:#e2e8f0;border-radius:11px;width:38px;height:38px;
   cursor:pointer;font-size:15px;backdrop-filter:blur(10px)
 }
 .wrap{width:100%;max-width:490px}
@@ -48,18 +48,13 @@ h1{
   background:rgba(10,18,36,.84);border:1px solid rgba(56,189,248,.25);border-radius:22px;
   padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.6);backdrop-filter:blur(18px)
 }
-.step-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}
 .num{
   width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
   background:linear-gradient(135deg,#0284c7,#6366f1);font-weight:900;font-size:14px;color:#fff
 }
 .h2{font-size:16px;font-weight:800;color:#f8fafc}
 .desc{font-size:12px;color:#94a3b8;margin-top:2px}
-.discord-box{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:13px 14px;border-radius:14px;background:rgba(15,23,42,.72);
-  border:1px solid rgba(148,163,184,.2);margin-bottom:14px
-}
 .pill{font-size:10px;padding:3px 9px;border-radius:99px;font-weight:800;white-space:nowrap}
 .pill.wait{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
 .pill.ok{background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.35)}
@@ -69,14 +64,13 @@ h1{
   color:#fbbf24;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.28)
 }
 .warn-box.danger{color:#fda4af;background:rgba(244,63,94,.14);border-color:rgba(244,63,94,.4)}
-.btn-main,.btn-discord,.btn-sec{
+.btn-main,.btn-sec{
   width:100%;border:none;border-radius:13px;padding:13px;font-size:13px;font-weight:900;
   letter-spacing:.03em;color:#fff;cursor:pointer;transition:.2s
 }
-.btn-discord{background:linear-gradient(110deg,#4752c4,#5865f2);margin-bottom:10px;box-shadow:0 8px 24px rgba(88,101,242,.35)}
 .btn-main{background:linear-gradient(110deg,#0284c7,#38bdf8,#6366f1);box-shadow:0 10px 28px rgba(56,189,248,.3)}
 .btn-sec{background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.25);color:#e2e8f0;margin-top:8px}
-.btn-main:hover:not(:disabled),.btn-discord:hover{transform:translateY(-2px)}
+.btn-main:hover:not(:disabled){transform:translateY(-2px)}
 .btn-main:disabled{opacity:.38;cursor:not-allowed;box-shadow:none;transform:none}
 .prog-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:7px}
 .prog-bar{height:8px;border-radius:99px;background:rgba(148,163,184,.16);overflow:hidden;margin-bottom:12px}
@@ -109,13 +103,14 @@ h1{
 .v-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:10px}
 .math-q{
   font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:#e0f2fe;
-  margin-bottom:10px;text-align:center;padding:9px;border-radius:10px;background:rgba(30,41,59,.75)
+  margin-bottom:10px;text-align:center;padding:10px;border-radius:10px;
+  background:rgba(30,41,59,.78);user-select:none;-webkit-user-select:none
 }
 .math-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .m-opt{
   border:1px solid rgba(148,163,184,.28);border-radius:9px;padding:10px 6px;
   background:rgba(30,41,59,.85);color:#f8fafc;font-size:13px;font-weight:800;
-  cursor:pointer;transition:.15s;font-family:'JetBrains Mono',monospace
+  cursor:pointer;transition:.15s;font-family:'JetBrains Mono',monospace;user-select:none
 }
 .m-opt:hover:not(:disabled){border-color:#38bdf8;background:rgba(56,189,248,.16)}
 .m-opt:disabled{opacity:.5;cursor:not-allowed}
@@ -133,9 +128,7 @@ h1{
   word-break:break-all;margin:6px 0;user-select:all
 }
 .key-exp{font-size:11px;font-weight:700;color:#fbbf24}
-.history-box{
-  margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,.18)
-}
+.history-box{margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,.18)}
 .h-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:8px}
 .h-clear{border:none;background:none;color:#fb7185;font-size:10.5px;font-weight:800;cursor:pointer}
 .h-list{display:flex;flex-direction:column;gap:7px;max-height:150px;overflow-y:auto}
@@ -167,14 +160,14 @@ h1{
 .toast{
   position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-100px);
   background:#0f172a;border:1px solid rgba(56,189,248,.4);color:#f8fafc;
-  padding:10px 18px;border-radius:12px;font-size:12px;font-weight:700;z-index:99;transition:.3s
+  padding:10px 18px;border-radius:12px;font-size:12px;font-weight:700;z-index:99;transition:.3s;text-align:center
 }
 .toast.show{transform:translateX(-50%) translateY(0)}
 footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
 </style>
 </head>
 <body>
-<button id="sfxToggle" class="sfx-btn" title="Bật/tắt âm thanh">🔊</button>
+<button id="sfxToggle" class="sfx-btn" type="button" title="Bật/tắt âm thanh">🔊</button>
 <div id="toast" class="toast"></div>
 
 <main class="wrap">
@@ -185,34 +178,33 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
   </header>
 
   <nav class="stepper">
-    <div class="st-pill active" id="p1"><b>01</b>Discord</div>
+    <div class="st-pill active" id="p1"><b>01</b>Mở tab</div>
     <div class="st-pill" id="p2"><b>02</b>4 Link</div>
     <div class="st-pill" id="p3"><b>03</b>Toán học</div>
     <div class="st-pill" id="p4"><b>04</b>Key</div>
   </nav>
 
   <section class="card">
-    <!-- TAB 1 -->
+    <!-- TAB 1: MỞ DISCORD + WEB ĐỐI TÁC & Ở NGOÀI TAB >= 7.5S -->
     <div id="s1">
       <div class="step-head">
         <div class="num">01</div>
         <div>
-          <div class="h2">Tham gia Discord LAM HUB</div>
-          <div class="desc">Bắt buộc mở Discord để tiếp tục sang Tab 2</div>
+          <div class="h2">Tham gia Discord &amp; Đối tác</div>
+          <div class="desc">Mở từng trang và <strong>ở ngoài tab tối thiểu 7.5 giây</strong> để tính hoàn thành</div>
         </div>
       </div>
-      <div class="discord-box">
-        <div>
-          <div class="t-title">LAM HUB Community</div>
-          <div class="t-sub">Update script, hỗ trợ PC &amp; Mobile</div>
-        </div>
-        <span id="joinBadge" class="pill wait">Chưa mở</span>
+
+      <div id="tab1Warn" class="warn-box">
+        ⏱️ Bấm mở tab rồi ở bên đó ít nhất <strong>7.5 giây</strong> trước khi quay lại trang này.
       </div>
-      <button id="btnJoin" class="btn-discord" type="button">✦ MỞ DISCORD SERVER ↗</button>
-      <button id="btnToTab2" class="btn-main" type="button" disabled>TÔI ĐÃ THAM GIA DISCORD →</button>
+
+      <div class="tasks" id="tab1List"></div>
+
+      <button id="btnToTab2" class="btn-main" type="button" disabled>TIẾP TỤC SANG TAB 2 →</button>
     </div>
 
-    <!-- TAB 2 -->
+    <!-- TAB 2: 4 LIÊN KẾT SONG SONG (45s, 50s, 60s, 90s) - THOÁT > 3S RESET -->
     <div id="s2" class="hidden">
       <div class="step-head">
         <div class="num">02</div>
@@ -233,7 +225,7 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
       <button id="btnToTab3" class="btn-main" type="button" disabled>TIẾP TỤC XÁC MINH TOÁN →</button>
     </div>
 
-    <!-- TAB 3: XÁC MINH RÔ BỐT (BẤT PHƯƠNG TRÌNH + CĂN BẬC 2) -->
+    <!-- TAB 3: BẤT PHƯƠNG TRÌNH + CĂN BẬC 2 -->
     <div id="s3" class="hidden">
       <div class="step-head">
         <div class="num">03</div>
@@ -270,7 +262,7 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
       <button id="btnToTab4" class="btn-main" type="button" disabled>HOÀN TẤT &amp; TẢI KEY (15s) →</button>
     </div>
 
-    <!-- TAB 4 -->
+    <!-- TAB 4: ĐỢI 15S LOAD KEY -->
     <div id="s4" class="hidden">
       <div class="step-head">
         <div class="num">04</div>
@@ -321,7 +313,7 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
     </div>
   </section>
 
-  <footer>GET KEY BY LAM HUB • v6.0</footer>
+  <footer>GET KEY BY LAM HUB • v7.0</footer>
 </main>
 
 <script>
@@ -330,10 +322,17 @@ const PARTNER_1_URL = "https://datthangmeomeo1.github.io/devx.code.net/";
 const PARTNER_2_URL = "https://datthangmeomeo1.github.io/devxcode/";
 const TURNSTILE_SITE_KEY = ""; // Dán Site Key công khai Cloudflare Turnstile (nếu có)
 const WORKER_API_URL = "";     // Dán URL Cloudflare Worker (nếu có)
+
+const TAB1_AWAY_REQUIRED_SEC = 7.5; // Tab 1: phải ở ngoài tab >= 7.5 giây
+const TAB2_LEAVE_RESET_SEC = 3;     // Tab 2: rời tab > 3 giây -> reset toàn bộ Tab 2
 const KEY_LOAD_SECONDS = 15;
-const KEY_TTL_MS = 24 * 60 * 60 * 1000; // 24 giờ
-const LEAVE_RESET_SEC = 3;              // Thoát tab quá 3s -> reset toàn bộ Tab 2
-const HIST_KEY = "lamhub_keys_24h_v6";
+const KEY_TTL_MS = 24 * 60 * 60 * 1000;
+const HIST_KEY = "lamhub_keys_24h_v7";
+
+const TAB1_ITEMS = [
+  { title: "1. Mở Discord LAM HUB", sub: "Ở ngoài tab tối thiểu 7.5s", btn: "Mở Discord", url: DISCORD_URL, cls: "discord" },
+  { title: "2. Mở Web bạn cốt DevX", sub: "DevX.Code.Net • ở ngoài 7.5s", btn: "Mở Web", url: PARTNER_1_URL, cls: "partner" }
+];
 
 const TASKS = [
   { title: "1. Mở Discord LAM HUB", sub: "Chuyển hướng cộng đồng", btn: "Mở (45s)", url: DISCORD_URL, wait: 45, cls: "discord" },
@@ -342,7 +341,12 @@ const TASKS = [
   { title: "4. Xác nhận cộng đồng LAM HUB", sub: "Chuyển hướng Discord", btn: "Mở (90s)", url: DISCORD_URL, wait: 90, cls: "discord" }
 ];
 
-let currentTab = 1, joined = false, hiddenAt = null;
+let currentTab = 1;
+let tab1State = TAB1_ITEMS.map(() => ({ opened: false, done: false }));
+let activeTab1Idx = null;
+let tab1LeftAt = null;
+let tab2HiddenAt = null;
+
 let taskState = TASKS.map(t => ({ done: false, running: false, left: t.wait, lastW: 0, lastP: 0, timer: null }));
 let v1Done = false, v2Done = false, tsToken1 = "", tsToken2 = "", tsId1 = null, tsId2 = null;
 let sessionToken = "", loadTimer = null, sfxOn = true, audioCtx = null;
@@ -363,7 +367,7 @@ function beep(freq, dur = 0.08, type = "sine", vol = 0.06) {
 function toast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg; el.classList.add("show");
-  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600);
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2800);
 }
 
 function showTab(n) {
@@ -403,8 +407,7 @@ function saveKeyHistory(key) {
 
 function fmtLeft(ms) {
   const s = Math.max(0, Math.floor(ms / 1000));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
   return h > 0 ? `Còn ${h}g ${m}p` : `Còn ${m}p`;
 }
 
@@ -433,21 +436,76 @@ document.getElementById("btnClearHist").addEventListener("click", () => {
   try { localStorage.removeItem(HIST_KEY); } catch (e) {}
   renderHistory(); toast("Đã xóa lịch sử key.");
 });
-
 setInterval(renderHistory, 30000);
 
-// ===== TAB 1 =====
-document.getElementById("btnJoin").addEventListener("click", () => {
-  joined = true; beep(520, 0.08);
-  window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
-  document.getElementById("btnToTab2").disabled = false;
-  const b = document.getElementById("joinBadge");
-  b.textContent = "Đã mở ✓"; b.className = "pill ok";
-  toast("Đã mở Discord! Bấm tiếp tục sang Tab 2.");
-});
+// ===== TAB 1: MỞ DISCORD + WEB ĐỐI TÁC (Ở NGOÀI TAB >= 7.5S) =====
+function renderTab1() {
+  const list = document.getElementById("tab1List");
+  list.innerHTML = "";
+  let doneCount = 0;
+
+  TAB1_ITEMS.forEach((item, i) => {
+    const st = tab1State[i];
+    if (st.done) doneCount++;
+    const row = document.createElement("div");
+    row.className = "task" + (st.done ? " done" : st.opened ? " running" : "");
+
+    const info = document.createElement("div");
+    let subText = item.sub;
+    if (st.done) subText = "Đã xác nhận đủ 7.5s ✓";
+    else if (activeTab1Idx === i) subText = "Đang chờ bạn ở ngoài tab đủ 7.5 giây...";
+
+    info.innerHTML = `<div class="t-title">${item.title}</div><div class="t-sub">${subText}</div>`;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "t-btn " + (st.done ? "done" : item.cls);
+    btn.textContent = st.done ? "Xong ✓" : st.opened ? "Mở lại" : item.btn;
+    btn.disabled = st.done;
+    btn.addEventListener("click", () => {
+      st.opened = true;
+      activeTab1Idx = i;
+      tab1LeftAt = Date.now();
+      beep(520, 0.08);
+      window.open(item.url, "_blank", "noopener,noreferrer");
+      renderTab1();
+      toast(`Hãy ở bên tab vừa mở đủ ${TAB1_AWAY_REQUIRED_SEC}s rồi quay lại!`);
+    });
+
+    row.append(info, btn);
+    list.appendChild(row);
+  });
+
+  document.getElementById("btnToTab2").disabled = doneCount < TAB1_ITEMS.length;
+}
+
+function handleTab1Return() {
+  if (currentTab !== 1 || activeTab1Idx === null || tab1LeftAt === null) return;
+  const st = tab1State[activeTab1Idx];
+  if (st.done) { activeTab1Idx = null; tab1LeftAt = null; return; }
+
+  const awaySec = (Date.now() - tab1LeftAt) / 1000;
+  tab1LeftAt = null;
+
+  const warn = document.getElementById("tab1Warn");
+  if (awaySec >= TAB1_AWAY_REQUIRED_SEC) {
+    st.done = true;
+    activeTab1Idx = null;
+    beep(680, 0.12, "triangle");
+    warn.className = "warn-box";
+    warn.innerHTML = `✅ Đã xác nhận đủ <strong>${awaySec.toFixed(1)}s</strong>!`;
+    toast("Hoàn thành 1 mục Tab 1!");
+  } else {
+    warn.className = "warn-box danger";
+    warn.innerHTML = `❌ Bạn mới rời tab <strong>${awaySec.toFixed(1)}s</strong> (chưa đủ ${TAB1_AWAY_REQUIRED_SEC}s). Bấm mở lại và chờ đủ giờ nhé!`;
+    beep(240, 0.15, "sawtooth");
+    toast(`Mới được ${awaySec.toFixed(1)}s / ${TAB1_AWAY_REQUIRED_SEC}s!`);
+  }
+  renderTab1();
+}
 
 document.getElementById("btnToTab2").addEventListener("click", () => {
-  if (!joined) return;
+  if (tab1State.some(s => !s.done)) return;
   showTab(2); renderTasks();
   if (WORKER_API_URL) {
     fetch(WORKER_API_URL.replace(/\/+$/, "") + "/start", { method: "POST" })
@@ -455,7 +513,7 @@ document.getElementById("btnToTab2").addEventListener("click", () => {
   }
 });
 
-// ===== TAB 2: RESET TOÀN BỘ NẾU THOÁT TAB QUÁ 3S =====
+// ===== TAB 2: 4 LINK SONG SONG - THOÁT > 3S RESET =====
 function resetAllTab2(reason) {
   taskState.forEach((s, i) => {
     clearInterval(s.timer);
@@ -470,18 +528,28 @@ function resetAllTab2(reason) {
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (currentTab !== 2) return;
-  const anyStarted = taskState.some(s => s.running || s.done);
-  if (!anyStarted) return;
-
   if (document.hidden) {
-    hiddenAt = Date.now();
-  } else if (hiddenAt !== null) {
-    const awaySec = (Date.now() - hiddenAt) / 1000;
-    hiddenAt = null;
-    if (awaySec > LEAVE_RESET_SEC) {
-      resetAllTab2(`Bạn đã thoát tab <strong>${awaySec.toFixed(1)}s</strong> (quá 3s). Toàn bộ 4 liên kết đã bị reset về ban đầu!`);
+    if (currentTab === 1 && activeTab1Idx !== null && tab1LeftAt === null) {
+      tab1LeftAt = Date.now();
+    } else if (currentTab === 2 && taskState.some(s => s.running || s.done)) {
+      tab2HiddenAt = Date.now();
     }
+  } else {
+    if (currentTab === 1) {
+      handleTab1Return();
+    } else if (currentTab === 2 && tab2HiddenAt !== null) {
+      const awaySec = (Date.now() - tab2HiddenAt) / 1000;
+      tab2HiddenAt = null;
+      if (awaySec > TAB2_LEAVE_RESET_SEC) {
+        resetAllTab2(`Bạn đã thoát tab <strong>${awaySec.toFixed(1)}s</strong> (quá 3s). Toàn bộ 4 liên kết đã bị reset về ban đầu!`);
+      }
+    }
+  }
+});
+
+window.addEventListener("focus", () => {
+  if (currentTab === 1 && activeTab1Idx !== null && tab1LeftAt !== null) {
+    handleTab1Return();
   }
 });
 
@@ -549,77 +617,100 @@ document.getElementById("btnToTab3").addEventListener("click", () => {
   showTab(3); initRobotChecks();
 });
 
-// ===== TAB 3: BẤT PHƯƠNG TRÌNH + CĂN BẬC 2 =====
+// ===== TAB 3: BẤT PHƯƠNG TRÌNH + CĂN BẬC 2 (FIX CHUẨN) =====
 function updateVerifyBtn() {
   document.getElementById("btnToTab4").disabled = !(v1Done && v2Done);
 }
 
 function buildIneqChallenge() {
-  const a = Math.floor(Math.random() * 5) + 2; // 2..6
-  const x0 = Math.floor(Math.random() * 9) + 2; // 2..10
-  const b = Math.floor(Math.random() * 11) + 1; // 1..11
-  const sign = [">", "<", "≥", "≤"][Math.floor(Math.random() * 4)];
+  const a = Math.floor(Math.random() * 5) + 2;
+  const x0 = Math.floor(Math.random() * 9) + 2;
+  const b = Math.floor(Math.random() * 11) + 1;
+  const signs = [">", "<", "≥", "≤"];
+  const sign = signs[Math.floor(Math.random() * signs.length)];
   const c = a * x0 - b;
-  const correct = `x ${sign} ${x0}`;
   const opp = sign === ">" ? "<" : sign === "<" ? ">" : sign === "≥" ? "≤" : "≥";
 
-  const opts = new Set([correct, `x ${opp} ${x0}`, `x ${sign} ${x0 + 1}`, `x ${sign} ${Math.max(1, x0 - 1)}`]);
-  const shuffled = [...opts].sort(() => Math.random() - 0.5);
+  const choices = [
+    { text: `x ${sign} ${x0}`, ok: true },
+    { text: `x ${opp} ${x0}`, ok: false },
+    { text: `x ${sign} ${x0 + 1}`, ok: false },
+    { text: `x ${sign} ${Math.max(1, x0 - 1)}`, ok: false }
+  ];
+  choices.sort(() => Math.random() - 0.5);
 
   document.getElementById("ineqQ").textContent = `${a}x - ${b} ${sign} ${c}`;
   const grid = document.getElementById("ineqGrid");
   grid.innerHTML = "";
-  shuffled.forEach(txt => {
+
+  choices.forEach(item => {
     const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "m-opt"; btn.textContent = txt;
+    btn.type = "button"; btn.className = "m-opt";
+    btn.textContent = item.text;
+    btn.dataset.correct = item.ok ? "1" : "0";
     btn.disabled = v1Done;
-    btn.addEventListener("click", () => {
+
+    btn.onclick = function () {
       if (v1Done) return;
-      if (txt === correct) {
-        btn.classList.add("right");
+      if (this.dataset.correct === "1") {
+        this.classList.add("right");
+        this.textContent = `${item.text} ✓`;
         lockCheck1();
+        document.getElementById("vCard2").scrollIntoView({ behavior: "smooth", block: "center" });
       } else {
-        btn.classList.add("wrong"); beep(240, 0.14, "sawtooth");
-        toast("Sai rồi! Đổi bất phương trình mới.");
-        setTimeout(buildIneqChallenge, 550);
+        this.classList.add("wrong");
+        this.textContent = `${item.text} ✗`;
+        beep(240, 0.14, "sawtooth");
+        toast(`Sai rồi! Đáp án đúng là x ${sign} ${x0}. Đổi đề mới...`);
+        grid.querySelectorAll(".m-opt").forEach(x => x.disabled = true);
+        setTimeout(buildIneqChallenge, 900);
       }
-    });
+    };
     grid.appendChild(btn);
   });
 }
 
 function buildSqrtChallenge() {
-  const n1 = Math.floor(Math.random() * 11) + 5; // 5..15
-  const n2 = Math.floor(Math.random() * 8) + 2;  // 2..9
+  const n1 = Math.floor(Math.random() * 11) + 5;
+  const n2 = Math.floor(Math.random() * 8) + 2;
   const isAdd = Math.random() > 0.4;
   const ans = isAdd ? n1 + n2 : n1 - n2;
   const sym = isAdd ? "+" : "−";
 
-  const opts = new Set([ans]);
-  while (opts.size < 4) {
+  const wrongs = new Set();
+  while (wrongs.size < 3) {
     const w = ans + (Math.floor(Math.random() * 7) - 3);
-    if (w !== ans && w > 0) opts.add(w);
+    if (w !== ans && w > 0) wrongs.add(w);
   }
-  const shuffled = [...opts].sort(() => Math.random() - 0.5);
+  const choices = [{ val: ans, ok: true }, ...[...wrongs].map(v => ({ val: v, ok: false }))];
+  choices.sort(() => Math.random() - 0.5);
 
   document.getElementById("sqrtQ").textContent = `√${n1 * n1} ${sym} √${n2 * n2} = ?`;
   const grid = document.getElementById("sqrtGrid");
   grid.innerHTML = "";
-  shuffled.forEach(val => {
+
+  choices.forEach(item => {
     const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "m-opt"; btn.textContent = val;
+    btn.type = "button"; btn.className = "m-opt";
+    btn.textContent = String(item.val);
+    btn.dataset.correct = item.ok ? "1" : "0";
     btn.disabled = !v1Done || v2Done;
-    btn.addEventListener("click", () => {
+
+    btn.onclick = function () {
       if (!v1Done || v2Done) return;
-      if (val === ans) {
-        btn.classList.add("right");
+      if (this.dataset.correct === "1") {
+        this.classList.add("right");
+        this.textContent = `${item.val} ✓`;
         lockCheck2();
       } else {
-        btn.classList.add("wrong"); beep(240, 0.14, "sawtooth");
-        toast("Sai rồi! Đổi đề căn bậc 2 mới.");
-        setTimeout(buildSqrtChallenge, 550);
+        this.classList.add("wrong");
+        this.textContent = `${item.val} ✗`;
+        beep(240, 0.14, "sawtooth");
+        toast(`Sai rồi! Đáp án đúng là ${ans}. Đổi đề mới...`);
+        grid.querySelectorAll(".m-opt").forEach(x => x.disabled = true);
+        setTimeout(buildSqrtChallenge, 900);
       }
-    });
+    };
     grid.appendChild(btn);
   });
 }
@@ -629,7 +720,7 @@ function lockCheck1() {
   document.getElementById("vCard1").classList.add("done");
   const p1 = document.getElementById("vPill1");
   p1.textContent = "Đã xong ✓"; p1.className = "pill ok";
-  document.querySelectorAll("#ineqGrid .m-opt").forEach(b => { b.disabled = true; });
+  document.querySelectorAll("#ineqGrid .m-opt").forEach(b => b.disabled = true);
 
   document.getElementById("vCard2").classList.remove("locked");
   const p2 = document.getElementById("vPill2");
@@ -650,7 +741,7 @@ function lockCheck2() {
   document.getElementById("vCard2").classList.add("done");
   const p2 = document.getElementById("vPill2");
   p2.textContent = "Đã xong ✓"; p2.className = "pill ok";
-  document.querySelectorAll("#sqrtGrid .m-opt").forEach(b => { b.disabled = true; });
+  document.querySelectorAll("#sqrtGrid .m-opt").forEach(b => b.disabled = true);
   toast("Đỉnh cao! Bấm tải key thôi.");
   updateVerifyBtn();
 }
@@ -760,9 +851,11 @@ document.getElementById("btnCopy").addEventListener("click", () => copyText(docu
 document.getElementById("btnReset").addEventListener("click", () => {
   clearInterval(loadTimer);
   taskState.forEach((s, i) => { clearInterval(s.timer); s.done = false; s.running = false; s.left = TASKS[i].wait; });
-  joined = false; hiddenAt = null; v1Done = false; v2Done = false; tsToken1 = ""; tsToken2 = "";
-  document.getElementById("btnToTab2").disabled = true;
-  document.getElementById("joinBadge").textContent = "Chưa mở"; document.getElementById("joinBadge").className = "pill wait";
+  tab1State = TAB1_ITEMS.map(() => ({ opened: false, done: false }));
+  activeTab1Idx = null; tab1LeftAt = null; tab2HiddenAt = null;
+  v1Done = false; v2Done = false; tsToken1 = ""; tsToken2 = "";
+  document.getElementById("tab1Warn").className = "warn-box";
+  document.getElementById("tab1Warn").innerHTML = `⏱️ Bấm mở tab rồi ở bên đó ít nhất <strong>7.5 giây</strong> trước khi quay lại trang này.`;
   document.getElementById("tab2Warn").className = "warn-box";
   document.getElementById("tab2Warn").innerHTML = `⚠️ Giữ tab này mở! Rời tab <strong>quá 3 giây</strong> sẽ reset toàn bộ Tab 2 về lại từ đầu.`;
   document.getElementById("vCard1").classList.remove("done");
@@ -770,9 +863,10 @@ document.getElementById("btnReset").addEventListener("click", () => {
   document.getElementById("vPill1").textContent = "Chưa xong"; document.getElementById("vPill1").className = "pill wait";
   document.getElementById("vPill2").textContent = "Đang khóa"; document.getElementById("vPill2").className = "pill wait";
   document.getElementById("btnToTab4").disabled = true;
-  showTab(1);
+  renderTab1(); showTab(1);
 });
 
+renderTab1();
 renderHistory();
 </script>
 </body>
