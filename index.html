@@ -15,6 +15,11 @@ body{
              radial-gradient(ellipse 70% 50% at 85% 90%,rgba(99,102,241,.2),transparent 60%),
              linear-gradient(145deg,#040712,#081226);
 }
+.sfx-btn{
+  position:fixed;top:14px;right:14px;z-index:50;border:1px solid rgba(56,189,248,.3);
+  background:rgba(10,18,36,.8);color:#e2e8f0;border-radius:11px;width:38px;height:38px;
+  cursor:pointer;font-size:15px;backdrop-filter:blur(10px)
+}
 .wrap{width:100%;max-width:490px}
 .header{text-align:center;margin-bottom:16px}
 .badge{
@@ -40,7 +45,7 @@ h1{
 .st-pill.active{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.48);color:#38bdf8}
 .st-pill.done{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.35);color:#34d399}
 .card{
-  background:rgba(10,18,36,.82);border:1px solid rgba(56,189,248,.25);border-radius:22px;
+  background:rgba(10,18,36,.84);border:1px solid rgba(56,189,248,.25);border-radius:22px;
   padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.6);backdrop-filter:blur(18px)
 }
 .step-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -58,6 +63,12 @@ h1{
 .pill{font-size:10px;padding:3px 9px;border-radius:99px;font-weight:800;white-space:nowrap}
 .pill.wait{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
 .pill.ok{background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.35)}
+.pill.err{background:rgba(244,63,94,.16);color:#fb7185;border:1px solid rgba(244,63,94,.4)}
+.warn-box{
+  padding:9px 12px;border-radius:11px;margin-bottom:12px;font-size:11px;font-weight:700;
+  color:#fbbf24;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.28)
+}
+.warn-box.danger{color:#fda4af;background:rgba(244,63,94,.14);border-color:rgba(244,63,94,.4)}
 .btn-main,.btn-discord,.btn-sec{
   width:100%;border:none;border-radius:13px;padding:13px;font-size:13px;font-weight:900;
   letter-spacing:.03em;color:#fff;cursor:pointer;transition:.2s
@@ -68,7 +79,7 @@ h1{
 .btn-main:hover:not(:disabled),.btn-discord:hover{transform:translateY(-2px)}
 .btn-main:disabled{opacity:.38;cursor:not-allowed;box-shadow:none;transform:none}
 .prog-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:7px}
-.prog-bar{height:8px;border-radius:99px;background:rgba(148,163,184,.16);overflow:hidden;margin-bottom:14px}
+.prog-bar{height:8px;border-radius:99px;background:rgba(148,163,184,.16);overflow:hidden;margin-bottom:12px}
 .prog-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#818cf8,#10b981);transition:width .35s}
 .tasks{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
 .task{
@@ -96,39 +107,51 @@ h1{
 .v-card.locked{opacity:.45}
 .v-card.done{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.09);opacity:1}
 .v-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;margin-bottom:10px}
-.v-btn{
-  width:100%;border:1px solid rgba(56,189,248,.4);border-radius:10px;padding:11px 14px;
-  background:rgba(30,41,59,.8);color:#e2e8f0;font-size:12.5px;font-weight:800;
-  cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px
+.math-q{
+  font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:#e0f2fe;
+  margin-bottom:10px;text-align:center;padding:9px;border-radius:10px;background:rgba(30,41,59,.75)
 }
-.v-btn:hover:not(:disabled){border-color:#38bdf8;background:rgba(56,189,248,.14)}
-.v-btn:disabled{cursor:not-allowed;opacity:.75}
-.v-btn.ok{border-color:#10b981;background:rgba(16,185,129,.2);color:#34d399;opacity:1}
-.math-q{font-size:13px;font-weight:800;color:#e2e8f0;margin-bottom:9px;text-align:center}
-.math-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.math-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .m-opt{
-  border:1px solid rgba(148,163,184,.28);border-radius:9px;padding:9px 4px;
-  background:rgba(30,41,59,.8);color:#f8fafc;font-size:13px;font-weight:800;
-  cursor:pointer;transition:.15s
+  border:1px solid rgba(148,163,184,.28);border-radius:9px;padding:10px 6px;
+  background:rgba(30,41,59,.85);color:#f8fafc;font-size:13px;font-weight:800;
+  cursor:pointer;transition:.15s;font-family:'JetBrains Mono',monospace
 }
 .m-opt:hover:not(:disabled){border-color:#38bdf8;background:rgba(56,189,248,.16)}
 .m-opt:disabled{opacity:.5;cursor:not-allowed}
 .m-opt.right{border-color:#10b981;background:#10b981;color:#fff;opacity:1}
-.m-opt.wrong{border-color:#f43f5e;background:rgba(244,63,94,.22);color:#fda4af}
+.m-opt.wrong{border-color:#f43f5e;background:rgba(244,63,94,.24);color:#fda4af}
 .ts-wrap{display:flex;justify-content:center;min-height:65px;align-items:center}
 .load-box{text-align:center;padding:18px 10px}
 .load-num{font-size:52px;font-weight:900;color:#38bdf8;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:6px}
 .key-box{
-  padding:16px;border-radius:15px;text-align:center;margin:10px 0 14px;
+  padding:16px;border-radius:15px;text-align:center;margin:10px 0 12px;
   background:rgba(14,165,233,.09);border:1px dashed rgba(56,189,248,.55)
 }
 .key-val{
   font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:#38bdf8;
-  word-break:break-all;margin-top:6px;user-select:all
+  word-break:break-all;margin:6px 0;user-select:all
+}
+.key-exp{font-size:11px;font-weight:700;color:#fbbf24}
+.history-box{
+  margin-top:14px;padding-top:12px;border-top:1px solid rgba(148,163,184,.18)
+}
+.h-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:8px}
+.h-clear{border:none;background:none;color:#fb7185;font-size:10.5px;font-weight:800;cursor:pointer}
+.h-list{display:flex;flex-direction:column;gap:7px;max-height:150px;overflow-y:auto}
+.h-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;border-radius:10px;background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.16)
+}
+.h-key{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#38bdf8;word-break:break-all}
+.h-time{font-size:9.5px;color:#fbbf24;margin-top:2px}
+.h-copy{
+  border:none;border-radius:7px;padding:5px 9px;font-size:10px;font-weight:800;
+  background:rgba(56,189,248,.16);color:#38bdf8;cursor:pointer;flex-shrink:0
 }
 .partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .partner-card{
-  display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:5px;
   padding:10px 11px;border-radius:13px;text-decoration:none;
   background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(56,189,248,.10));
   border:1px solid rgba(129,140,248,.35);transition:.2s
@@ -151,6 +174,7 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
 </style>
 </head>
 <body>
+<button id="sfxToggle" class="sfx-btn" title="Bật/tắt âm thanh">🔊</button>
 <div id="toast" class="toast"></div>
 
 <main class="wrap">
@@ -163,12 +187,12 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
   <nav class="stepper">
     <div class="st-pill active" id="p1"><b>01</b>Discord</div>
     <div class="st-pill" id="p2"><b>02</b>4 Link</div>
-    <div class="st-pill" id="p3"><b>03</b>Rô bốt</div>
+    <div class="st-pill" id="p3"><b>03</b>Toán học</div>
     <div class="st-pill" id="p4"><b>04</b>Key</div>
   </nav>
 
   <section class="card">
-    <!-- TAB 1: THAM GIA DISCORD -->
+    <!-- TAB 1 -->
     <div id="s1">
       <div class="step-head">
         <div class="num">01</div>
@@ -188,7 +212,7 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
       <button id="btnToTab2" class="btn-main" type="button" disabled>TÔI ĐÃ THAM GIA DISCORD →</button>
     </div>
 
-    <!-- TAB 2: 4 NÚT CHUYỂN HƯỚNG (45s, 50s, 60s, 90s) -->
+    <!-- TAB 2 -->
     <div id="s2" class="hidden">
       <div class="step-head">
         <div class="num">02</div>
@@ -197,60 +221,62 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
           <div class="desc">Có thể bấm mở cả 4 nút cùng lúc để chạy song song</div>
         </div>
       </div>
+      <div id="tab2Warn" class="warn-box">
+        ⚠️ Giữ tab này mở! Rời tab <strong>quá 3 giây</strong> sẽ reset toàn bộ Tab 2 về lại từ đầu.
+      </div>
       <div class="prog-head">
         <span>Tiến độ hoàn thành</span>
         <span id="progText">0/4</span>
       </div>
       <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
       <div class="tasks" id="taskList"></div>
-      <button id="btnToTab3" class="btn-main" type="button" disabled>TIẾP TỤC XÁC MINH RÔ BỐT →</button>
+      <button id="btnToTab3" class="btn-main" type="button" disabled>TIẾP TỤC XÁC MINH TOÁN →</button>
     </div>
 
-    <!-- TAB 3: XÁC MINH KHÔNG PHẢI RÔ BỐT (2 LẦN CHẮC CHẮN, KHÔNG LỖI) -->
+    <!-- TAB 3: XÁC MINH RÔ BỐT (BẤT PHƯƠNG TRÌNH + CĂN BẬC 2) -->
     <div id="s3" class="hidden">
       <div class="step-head">
         <div class="num">03</div>
         <div>
           <div class="h2">Xác minh không phải rô bốt</div>
-          <div class="desc">Hoàn tất đủ 2 lần xác minh liên tiếp để mở Tab cuối</div>
+          <div class="desc">Giải đúng bất phương trình &amp; căn bậc 2 để mở Key</div>
         </div>
       </div>
 
-      <!-- LẦN 1 -->
       <div class="v-card" id="vCard1">
         <div class="v-top">
-          <span>Xác minh rô bốt • Lần 1/2</span>
+          <span>Lần 1/2 • Giải bất phương trình</span>
           <span id="vPill1" class="pill wait">Chưa xong</span>
         </div>
         <div id="tsWrap1" class="ts-wrap hidden"><div id="ts1"></div></div>
         <div id="fb1">
-          <button id="btnVerify1" class="v-btn" type="button">🛡️ Bấm để xác minh tôi không phải rô bốt</button>
+          <div class="math-q" id="ineqQ">...</div>
+          <div class="math-grid" id="ineqGrid"></div>
         </div>
       </div>
 
-      <!-- LẦN 2 -->
       <div class="v-card locked" id="vCard2">
         <div class="v-top">
-          <span>Xác minh rô bốt • Lần 2/2</span>
+          <span>Lần 2/2 • Tính căn bậc 2</span>
           <span id="vPill2" class="pill wait">Đang khóa</span>
         </div>
         <div id="tsWrap2" class="ts-wrap hidden"><div id="ts2"></div></div>
         <div id="fb2">
-          <div class="math-q" id="mathQ">Đợi hoàn thành lần 1...</div>
-          <div class="math-grid" id="mathGrid"></div>
+          <div class="math-q" id="sqrtQ">Hoàn thành lần 1 để mở đề...</div>
+          <div class="math-grid" id="sqrtGrid"></div>
         </div>
       </div>
 
       <button id="btnToTab4" class="btn-main" type="button" disabled>HOÀN TẤT &amp; TẢI KEY (15s) →</button>
     </div>
 
-    <!-- TAB 4: ĐỢI 15S LOAD KEY -> NHẬN KEY -->
+    <!-- TAB 4 -->
     <div id="s4" class="hidden">
       <div class="step-head">
         <div class="num">04</div>
         <div>
           <div class="h2">Nhận Key LAM HUB</div>
-          <div class="desc">Đang tạo và bảo mật access key cho bạn</div>
+          <div class="desc">Mỗi key có hiệu lực 24 giờ kể từ lúc tạo</div>
         </div>
       </div>
 
@@ -264,13 +290,23 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
         <div class="key-box">
           <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:.12em">✓ KEY ĐÃ SẴN SÀNG</div>
           <div id="keyText" class="key-val"></div>
+          <div class="key-exp">⏳ Tự xóa khỏi lịch sử sau 24 giờ</div>
         </div>
         <button id="btnCopy" class="btn-main" type="button">SAO CHÉP KEY</button>
         <button id="btnReset" class="btn-sec" type="button">LẤY KEY MỚI</button>
       </div>
     </div>
 
-    <!-- 2 THẺ ĐỐI TÁC GỌN ĐẸP -->
+    <!-- LỊCH SỬ KEY 24H -->
+    <div id="historyBox" class="history-box hidden">
+      <div class="h-head">
+        <span>🔑 LỊCH SỬ KEY (TỰ XÓA SAU 24H)</span>
+        <button id="btnClearHist" class="h-clear" type="button">Xóa tất cả</button>
+      </div>
+      <div id="historyList" class="h-list"></div>
+    </div>
+
+    <!-- 2 THẺ ĐỐI TÁC -->
     <div class="partner-grid">
       <a class="partner-card" href="https://datthangmeomeo1.github.io/devx.code.net/" target="_blank" rel="noopener noreferrer">
         <span class="partner-tag">✦ Đối tác 1</span>
@@ -285,19 +321,20 @@ footer{text-align:center;font-size:11px;color:#64748b;margin-top:14px}
     </div>
   </section>
 
-  <footer>GET KEY BY LAM HUB • v5.1</footer>
+  <footer>GET KEY BY LAM HUB • v6.0</footer>
 </main>
 
 <script>
-// ====== CẤU HÌNH ======
 const DISCORD_URL = "https://discord.gg/3HDv2SKzR";
 const PARTNER_1_URL = "https://datthangmeomeo1.github.io/devx.code.net/";
 const PARTNER_2_URL = "https://datthangmeomeo1.github.io/devxcode/";
-const TURNSTILE_SITE_KEY = ""; // Dán Site Key công khai Cloudflare Turnstile vào đây (nếu có)
-const WORKER_API_URL = "";     // Dán URL Cloudflare Worker vào đây (nếu có)
+const TURNSTILE_SITE_KEY = ""; // Dán Site Key công khai Cloudflare Turnstile (nếu có)
+const WORKER_API_URL = "";     // Dán URL Cloudflare Worker (nếu có)
 const KEY_LOAD_SECONDS = 15;
+const KEY_TTL_MS = 24 * 60 * 60 * 1000; // 24 giờ
+const LEAVE_RESET_SEC = 3;              // Thoát tab quá 3s -> reset toàn bộ Tab 2
+const HIST_KEY = "lamhub_keys_24h_v6";
 
-// Tab 2: 4 liên kết (Discord + 2 web đối tác) với thời gian 45s, 50s, 60s, 90s
 const TASKS = [
   { title: "1. Mở Discord LAM HUB", sub: "Chuyển hướng cộng đồng", btn: "Mở (45s)", url: DISCORD_URL, wait: 45, cls: "discord" },
   { title: "2. Ghé thăm DevX.Code.Net", sub: "Đối tác LAM HUB", btn: "Mở (50s)", url: PARTNER_1_URL, wait: 50, cls: "partner" },
@@ -305,22 +342,32 @@ const TASKS = [
   { title: "4. Xác nhận cộng đồng LAM HUB", sub: "Chuyển hướng Discord", btn: "Mở (90s)", url: DISCORD_URL, wait: 90, cls: "discord" }
 ];
 
-let joined = false;
+let currentTab = 1, joined = false, hiddenAt = null;
 let taskState = TASKS.map(t => ({ done: false, running: false, left: t.wait, lastW: 0, lastP: 0, timer: null }));
-let v1Done = false, v1Busy = false, v2Done = false;
-let mathAnswer = 0;
-let tsToken1 = "", tsToken2 = "", tsId1 = null, tsId2 = null;
-let sessionToken = "", loadTimer = null;
+let v1Done = false, v2Done = false, tsToken1 = "", tsToken2 = "", tsId1 = null, tsId2 = null;
+let sessionToken = "", loadTimer = null, sfxOn = true, audioCtx = null;
+
+function beep(freq, dur = 0.08, type = "sine", vol = 0.06) {
+  if (!sfxOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq; g.gain.value = vol;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
 
 function toast(msg) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove("show"), 2600);
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
 function showTab(n) {
+  currentTab = n;
   for (let i = 1; i <= 4; i++) {
     document.getElementById("s" + i).classList.toggle("hidden", i !== n);
     const p = document.getElementById("p" + i);
@@ -328,18 +375,70 @@ function showTab(n) {
   }
 }
 
-async function startServerSession() {
-  if (!WORKER_API_URL) return;
+document.getElementById("sfxToggle").addEventListener("click", () => {
+  sfxOn = !sfxOn;
+  document.getElementById("sfxToggle").textContent = sfxOn ? "🔊" : "🔇";
+});
+
+// ===== LỊCH SỬ KEY 24H =====
+function readHistory() {
   try {
-    const r = await fetch(WORKER_API_URL.replace(/\/+$/, "") + "/start", { method: "POST" });
-    const d = await r.json();
-    if (r.ok && d.sessionToken) sessionToken = d.sessionToken;
+    const arr = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+    const now = Date.now();
+    const valid = Array.isArray(arr) ? arr.filter(x => x && x.expiresAt > now) : [];
+    if (valid.length !== arr.length) localStorage.setItem(HIST_KEY, JSON.stringify(valid));
+    return valid;
+  } catch (e) { return []; }
+}
+
+function saveKeyHistory(key) {
+  try {
+    const now = Date.now();
+    const list = readHistory().filter(x => x.key !== key);
+    list.unshift({ key, createdAt: now, expiresAt: now + KEY_TTL_MS });
+    localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, 10)));
+    renderHistory();
   } catch (e) {}
 }
 
+function fmtLeft(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  return h > 0 ? `Còn ${h}g ${m}p` : `Còn ${m}p`;
+}
+
+function renderHistory() {
+  const box = document.getElementById("historyBox");
+  const listEl = document.getElementById("historyList");
+  const list = readHistory();
+  if (!list.length) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  listEl.innerHTML = "";
+  const now = Date.now();
+  list.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "h-item";
+    const info = document.createElement("div");
+    info.innerHTML = `<div class="h-key">${item.key}</div><div class="h-time">⏳ ${fmtLeft(item.expiresAt - now)}</div>`;
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "h-copy"; btn.textContent = "Copy";
+    btn.addEventListener("click", () => copyText(item.key));
+    row.append(info, btn);
+    listEl.appendChild(row);
+  });
+}
+
+document.getElementById("btnClearHist").addEventListener("click", () => {
+  try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+  renderHistory(); toast("Đã xóa lịch sử key.");
+});
+
+setInterval(renderHistory, 30000);
+
 // ===== TAB 1 =====
 document.getElementById("btnJoin").addEventListener("click", () => {
-  joined = true;
+  joined = true; beep(520, 0.08);
   window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
   document.getElementById("btnToTab2").disabled = false;
   const b = document.getElementById("joinBadge");
@@ -349,12 +448,43 @@ document.getElementById("btnJoin").addEventListener("click", () => {
 
 document.getElementById("btnToTab2").addEventListener("click", () => {
   if (!joined) return;
-  showTab(2);
-  renderTasks();
-  startServerSession();
+  showTab(2); renderTasks();
+  if (WORKER_API_URL) {
+    fetch(WORKER_API_URL.replace(/\/+$/, "") + "/start", { method: "POST" })
+      .then(r => r.json()).then(d => { if (d.sessionToken) sessionToken = d.sessionToken; }).catch(() => {});
+  }
 });
 
-// ===== TAB 2 =====
+// ===== TAB 2: RESET TOÀN BỘ NẾU THOÁT TAB QUÁ 3S =====
+function resetAllTab2(reason) {
+  taskState.forEach((s, i) => {
+    clearInterval(s.timer);
+    s.done = false; s.running = false; s.left = TASKS[i].wait;
+  });
+  const w = document.getElementById("tab2Warn");
+  w.className = "warn-box danger";
+  w.innerHTML = `🚨 ${reason}`;
+  beep(220, 0.25, "sawtooth", 0.07);
+  toast("Thoát tab quá 3s! Đã reset Tab 2.");
+  renderTasks();
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (currentTab !== 2) return;
+  const anyStarted = taskState.some(s => s.running || s.done);
+  if (!anyStarted) return;
+
+  if (document.hidden) {
+    hiddenAt = Date.now();
+  } else if (hiddenAt !== null) {
+    const awaySec = (Date.now() - hiddenAt) / 1000;
+    hiddenAt = null;
+    if (awaySec > LEAVE_RESET_SEC) {
+      resetAllTab2(`Bạn đã thoát tab <strong>${awaySec.toFixed(1)}s</strong> (quá 3s). Toàn bộ 4 liên kết đã bị reset về ban đầu!`);
+    }
+  }
+});
+
 function renderTasks() {
   const list = document.getElementById("taskList");
   list.innerHTML = "";
@@ -393,21 +523,21 @@ function runTask(i) {
   st.running = true; st.left = t.wait;
   st.lastW = Date.now(); st.lastP = performance.now();
   renderTasks();
-  toast(`Đã mở ${t.title} — đang đếm ${t.wait}s!`);
+  toast(`Đã mở ${t.title} — quay lại trong vòng 3s kẻo reset!`);
 
   clearInterval(st.timer);
   st.timer = setInterval(() => {
     const nw = Date.now(), np = performance.now();
     if (Math.abs((nw - st.lastW) - (np - st.lastP)) > 3500) {
-      st.left = t.wait; st.lastW = nw; st.lastP = np;
-      toast("Phát hiện lệch đồng hồ! Đã reset mục này.");
-      renderTasks(); return;
+      resetAllTab2("Phát hiện tua đồng hồ bất thường! Toàn bộ Tab 2 đã reset.");
+      return;
     }
     st.lastW = nw; st.lastP = np;
     st.left--;
     if (st.left <= 0) {
       clearInterval(st.timer);
       st.running = false; st.done = true;
+      beep(660, 0.1, "triangle");
       toast(`Hoàn thành: ${t.title}`);
     }
     renderTasks();
@@ -416,155 +546,153 @@ function runTask(i) {
 
 document.getElementById("btnToTab3").addEventListener("click", () => {
   if (taskState.some(s => !s.done)) return;
-  showTab(3);
-  initRobotChecks();
+  showTab(3); initRobotChecks();
 });
 
-// ===== TAB 3: XÁC MINH RÔ BỐT 2 LẦN (TURNSTILE HOẶC FALLBACK CHỐNG LỖI) =====
+// ===== TAB 3: BẤT PHƯƠNG TRÌNH + CĂN BẬC 2 =====
 function updateVerifyBtn() {
   document.getElementById("btnToTab4").disabled = !(v1Done && v2Done);
 }
 
-function buildMathChallenge() {
-  const a = Math.floor(Math.random() * 8) + 3;
-  const b = Math.floor(Math.random() * 8) + 2;
-  mathAnswer = a + b;
-  const opts = new Set([mathAnswer]);
+function buildIneqChallenge() {
+  const a = Math.floor(Math.random() * 5) + 2; // 2..6
+  const x0 = Math.floor(Math.random() * 9) + 2; // 2..10
+  const b = Math.floor(Math.random() * 11) + 1; // 1..11
+  const sign = [">", "<", "≥", "≤"][Math.floor(Math.random() * 4)];
+  const c = a * x0 - b;
+  const correct = `x ${sign} ${x0}`;
+  const opp = sign === ">" ? "<" : sign === "<" ? ">" : sign === "≥" ? "≤" : "≥";
+
+  const opts = new Set([correct, `x ${opp} ${x0}`, `x ${sign} ${x0 + 1}`, `x ${sign} ${Math.max(1, x0 - 1)}`]);
+  const shuffled = [...opts].sort(() => Math.random() - 0.5);
+
+  document.getElementById("ineqQ").textContent = `${a}x - ${b} ${sign} ${c}`;
+  const grid = document.getElementById("ineqGrid");
+  grid.innerHTML = "";
+  shuffled.forEach(txt => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "m-opt"; btn.textContent = txt;
+    btn.disabled = v1Done;
+    btn.addEventListener("click", () => {
+      if (v1Done) return;
+      if (txt === correct) {
+        btn.classList.add("right");
+        lockCheck1();
+      } else {
+        btn.classList.add("wrong"); beep(240, 0.14, "sawtooth");
+        toast("Sai rồi! Đổi bất phương trình mới.");
+        setTimeout(buildIneqChallenge, 550);
+      }
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function buildSqrtChallenge() {
+  const n1 = Math.floor(Math.random() * 11) + 5; // 5..15
+  const n2 = Math.floor(Math.random() * 8) + 2;  // 2..9
+  const isAdd = Math.random() > 0.4;
+  const ans = isAdd ? n1 + n2 : n1 - n2;
+  const sym = isAdd ? "+" : "−";
+
+  const opts = new Set([ans]);
   while (opts.size < 4) {
-    const wrong = mathAnswer + (Math.floor(Math.random() * 7) - 3);
-    if (wrong > 0 && wrong !== mathAnswer) opts.add(wrong);
+    const w = ans + (Math.floor(Math.random() * 7) - 3);
+    if (w !== ans && w > 0) opts.add(w);
   }
   const shuffled = [...opts].sort(() => Math.random() - 0.5);
 
-  document.getElementById("mathQ").textContent = `Chọn đáp án đúng: ${a} + ${b} = ?`;
-  const grid = document.getElementById("mathGrid");
+  document.getElementById("sqrtQ").textContent = `√${n1 * n1} ${sym} √${n2 * n2} = ?`;
+  const grid = document.getElementById("sqrtGrid");
   grid.innerHTML = "";
   shuffled.forEach(val => {
-    const bEl = document.createElement("button");
-    bEl.type = "button";
-    bEl.className = "m-opt";
-    bEl.textContent = val;
-    bEl.disabled = !v1Done || v2Done;
-    bEl.addEventListener("click", () => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "m-opt"; btn.textContent = val;
+    btn.disabled = !v1Done || v2Done;
+    btn.addEventListener("click", () => {
       if (!v1Done || v2Done) return;
-      if (val === mathAnswer) {
-        bEl.classList.add("right");
+      if (val === ans) {
+        btn.classList.add("right");
         lockCheck2();
       } else {
-        bEl.classList.add("wrong");
-        toast("Sai rồi! Thử phép tính mới nhé.");
-        setTimeout(() => buildMathChallenge(), 550);
+        btn.classList.add("wrong"); beep(240, 0.14, "sawtooth");
+        toast("Sai rồi! Đổi đề căn bậc 2 mới.");
+        setTimeout(buildSqrtChallenge, 550);
       }
     });
-    grid.appendChild(bEl);
+    grid.appendChild(btn);
   });
 }
 
 function lockCheck1() {
-  v1Done = true;
-  v1Busy = false;
+  v1Done = true; beep(620, 0.1, "triangle");
   document.getElementById("vCard1").classList.add("done");
   const p1 = document.getElementById("vPill1");
   p1.textContent = "Đã xong ✓"; p1.className = "pill ok";
-  const b1 = document.getElementById("btnVerify1");
-  b1.textContent = "✓ Đã xác minh Lần 1";
-  b1.classList.add("ok");
-  b1.disabled = true;
+  document.querySelectorAll("#ineqGrid .m-opt").forEach(b => { b.disabled = true; });
 
-  // Mở khóa lần 2
   document.getElementById("vCard2").classList.remove("locked");
   const p2 = document.getElementById("vPill2");
-  p2.textContent = "Chờ xác minh"; p2.className = "pill wait";
+  p2.textContent = "Chờ giải"; p2.className = "pill wait";
 
-  if (TURNSTILE_SITE_KEY) {
-    renderTurnstileWidget("#ts2", 2);
-  } else {
+  if (TURNSTILE_SITE_KEY) renderTurnstileWidget("#ts2", 2);
+  else {
     document.getElementById("tsWrap2").classList.add("hidden");
     document.getElementById("fb2").classList.remove("hidden");
-    buildMathChallenge();
+    buildSqrtChallenge();
   }
-  toast("Xong lần 1/2! Hoàn thành tiếp lần 2.");
+  toast("Chuẩn! Tiếp tục tính căn bậc 2.");
   updateVerifyBtn();
 }
 
 function lockCheck2() {
-  v2Done = true;
+  v2Done = true; beep(780, 0.15, "triangle");
   document.getElementById("vCard2").classList.add("done");
   const p2 = document.getElementById("vPill2");
   p2.textContent = "Đã xong ✓"; p2.className = "pill ok";
-  document.querySelectorAll(".m-opt").forEach(x => { x.disabled = true; });
-  toast("Đã xác minh đủ 2/2! Bấm tải key.");
+  document.querySelectorAll("#sqrtGrid .m-opt").forEach(b => { b.disabled = true; });
+  toast("Đỉnh cao! Bấm tải key thôi.");
   updateVerifyBtn();
 }
 
-function renderTurnstileWidget(selector, num) {
+function renderTurnstileWidget(sel, num) {
   const wrap = document.getElementById("tsWrap" + num);
   const fb = document.getElementById("fb" + num);
-  wrap.classList.remove("hidden");
-  fb.classList.add("hidden");
-
+  wrap.classList.remove("hidden"); fb.classList.add("hidden");
   let tries = 0;
   const waitApi = () => {
     if (window.turnstile && typeof window.turnstile.render === "function") {
-      const existing = num === 1 ? tsId1 : tsId2;
-      if (existing !== null) {
-        try { window.turnstile.reset(existing); } catch (e) {}
-        return;
-      }
-      const wid = window.turnstile.render(selector, {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: "dark",
-        callback: tok => {
-          if (num === 1 && !v1Done) { tsToken1 = tok; lockCheck1(); }
-          if (num === 2 && !v2Done) { tsToken2 = tok; lockCheck2(); }
-        },
-        "error-callback": () => {
-          // Tự fallback mượt nếu lỗi domain/Turnstile
-          wrap.classList.add("hidden");
-          fb.classList.remove("hidden");
-          if (num === 2) buildMathChallenge();
-        }
+      const ex = num === 1 ? tsId1 : tsId2;
+      if (ex !== null) { try { window.turnstile.reset(ex); } catch (e) {} return; }
+      const wid = window.turnstile.render(sel, {
+        sitekey: TURNSTILE_SITE_KEY, theme: "dark",
+        callback: tok => { if (num === 1 && !v1Done) { tsToken1 = tok; lockCheck1(); } if (num === 2 && !v2Done) { tsToken2 = tok; lockCheck2(); } },
+        "error-callback": () => { wrap.classList.add("hidden"); fb.classList.remove("hidden"); num === 1 ? buildIneqChallenge() : buildSqrtChallenge(); }
       });
       if (num === 1) tsId1 = wid; else tsId2 = wid;
-    } else if (tries++ < 15) {
-      setTimeout(waitApi, 300);
-    } else {
-      // Nếu Cloudflare bị chặn bởi AdBlock -> tự chuyển sang fallback không lỗi
-      wrap.classList.add("hidden");
-      fb.classList.remove("hidden");
-      if (num === 2) buildMathChallenge();
-    }
+    } else if (tries++ < 15) setTimeout(waitApi, 300);
+    else { wrap.classList.add("hidden"); fb.classList.remove("hidden"); num === 1 ? buildIneqChallenge() : buildSqrtChallenge(); }
   };
   waitApi();
 }
 
 function initRobotChecks() {
   updateVerifyBtn();
-  if (TURNSTILE_SITE_KEY) {
-    renderTurnstileWidget("#ts1", 1);
-  } else {
+  if (TURNSTILE_SITE_KEY) renderTurnstileWidget("#ts1", 1);
+  else {
     document.getElementById("tsWrap1").classList.add("hidden");
     document.getElementById("tsWrap2").classList.add("hidden");
     document.getElementById("fb1").classList.remove("hidden");
     document.getElementById("fb2").classList.remove("hidden");
-    document.getElementById("mathQ").textContent = "Hoàn thành lần 1 để mở câu hỏi...";
-    document.getElementById("mathGrid").innerHTML = "";
+    buildIneqChallenge();
+    document.getElementById("sqrtQ").textContent = "Hoàn thành lần 1 để mở đề...";
+    document.getElementById("sqrtGrid").innerHTML = "";
   }
 }
 
-document.getElementById("btnVerify1").addEventListener("click", () => {
-  if (v1Done || v1Busy) return;
-  v1Busy = true;
-  const b1 = document.getElementById("btnVerify1");
-  b1.disabled = true;
-  b1.textContent = "⏳ Đang kiểm tra...";
-  setTimeout(() => lockCheck1(), 1500);
-});
-
 document.getElementById("btnToTab4").addEventListener("click", () => {
   if (!(v1Done && v2Done)) return;
-  showTab(4);
-  startKeyLoading();
+  showTab(4); startKeyLoading();
 });
 
 // ===== TAB 4: ĐỢI 15S LOAD KEY =====
@@ -589,7 +717,7 @@ function startKeyLoading() {
     const pct = Math.round(((KEY_LOAD_SECONDS - Math.max(0, left)) / KEY_LOAD_SECONDS) * 100);
     document.getElementById("loadSec").textContent = Math.max(0, left);
     document.getElementById("loadFill").style.width = pct + "%";
-    document.getElementById("loadMsg").textContent = left > 0 ? `Đang tải key, vui lòng chờ ${left} giây...` : "Đang hoàn tất xác thực...";
+    document.getElementById("loadMsg").textContent = left > 0 ? `Đang tải key, vui lòng chờ ${left} giây...` : "Đang hoàn tất...";
 
     if (left <= 0) {
       clearInterval(loadTimer);
@@ -597,54 +725,46 @@ function startKeyLoading() {
       if (WORKER_API_URL && TURNSTILE_SITE_KEY && (tsToken2 || tsToken1)) {
         try {
           const r = await fetch(WORKER_API_URL.replace(/\/+$/, "") + "/claim", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
+            method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ sessionToken, turnstileToken: tsToken2 || tsToken1 })
           });
           const d = await r.json();
-          if (!r.ok || !d.key) {
-            document.getElementById("loadMsg").textContent = d.error || "Xác thực server thất bại!";
-            return;
-          }
+          if (!r.ok || !d.key) { document.getElementById("loadMsg").textContent = d.error || "Xác thực thất bại!"; return; }
           finalKey = d.key;
-        } catch (e) {
-          document.getElementById("loadMsg").textContent = "Lỗi kết nối server xác minh!";
-          return;
-        }
+        } catch (e) { document.getElementById("loadMsg").textContent = "Lỗi kết nối server!"; return; }
       } else {
         finalKey = makeDemoKey();
       }
       document.getElementById("keyText").textContent = finalKey;
+      saveKeyHistory(finalKey);
       document.getElementById("loadPanel").classList.add("hidden");
       document.getElementById("keyPanel").classList.remove("hidden");
-      toast("Key LAM HUB đã sẵn sàng!");
+      beep(523, 0.12, "triangle"); setTimeout(() => beep(659, 0.12, "triangle"), 90); setTimeout(() => beep(784, 0.25, "triangle"), 180);
+      toast("Key đã sẵn sàng (tự xóa sau 24h)!");
     }
   }, 1000);
 }
 
-document.getElementById("btnCopy").addEventListener("click", async () => {
-  const k = document.getElementById("keyText").textContent;
-  try {
-    await navigator.clipboard.writeText(k);
-    toast("Đã sao chép key!");
-  } catch (e) {
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
     const ta = document.createElement("textarea");
-    ta.value = k; document.body.appendChild(ta); ta.select();
+    ta.value = text; document.body.appendChild(ta); ta.select();
     document.execCommand("copy"); ta.remove();
-    toast("Đã sao chép key!");
   }
-});
+  beep(700, 0.06); toast("Đã sao chép key!");
+}
+
+document.getElementById("btnCopy").addEventListener("click", () => copyText(document.getElementById("keyText").textContent));
 
 document.getElementById("btnReset").addEventListener("click", () => {
   clearInterval(loadTimer);
   taskState.forEach((s, i) => { clearInterval(s.timer); s.done = false; s.running = false; s.left = TASKS[i].wait; });
-  joined = false; v1Done = false; v1Busy = false; v2Done = false; tsToken1 = ""; tsToken2 = "";
+  joined = false; hiddenAt = null; v1Done = false; v2Done = false; tsToken1 = ""; tsToken2 = "";
   document.getElementById("btnToTab2").disabled = true;
-  document.getElementById("joinBadge").textContent = "Chưa mở";
-  document.getElementById("joinBadge").className = "pill wait";
-  const b1 = document.getElementById("btnVerify1");
-  b1.textContent = "🛡️ Bấm để xác minh tôi không phải rô bốt";
-  b1.className = "v-btn"; b1.disabled = false;
+  document.getElementById("joinBadge").textContent = "Chưa mở"; document.getElementById("joinBadge").className = "pill wait";
+  document.getElementById("tab2Warn").className = "warn-box";
+  document.getElementById("tab2Warn").innerHTML = `⚠️ Giữ tab này mở! Rời tab <strong>quá 3 giây</strong> sẽ reset toàn bộ Tab 2 về lại từ đầu.`;
   document.getElementById("vCard1").classList.remove("done");
   document.getElementById("vCard2").className = "v-card locked";
   document.getElementById("vPill1").textContent = "Chưa xong"; document.getElementById("vPill1").className = "pill wait";
@@ -652,6 +772,8 @@ document.getElementById("btnReset").addEventListener("click", () => {
   document.getElementById("btnToTab4").disabled = true;
   showTab(1);
 });
+
+renderHistory();
 </script>
 </body>
 </html>
