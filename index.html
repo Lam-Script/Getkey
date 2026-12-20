@@ -2084,6 +2084,8 @@
       let outerGearSprite = null;
       let outerRuneSprite = null;
       let innerStarSprite = null;
+      let crossRingSpriteA = null;
+      let crossRingSpriteB = null;
 
       const SEAL_GLYPHS = ["✦", "◈", "⬡", "☉", "✧", "⬢", "◇", "✶"];
 
@@ -2118,9 +2120,9 @@
         const r = Math.max(130, Math.min(340, radius));
         const S = Math.ceil((r * 1.56 + 44) * 2);
 
-        // 1. Brighter Incandescent Golden Aura Core
-        auraSprite = makeSprite(S, (ctx2, half) => {
-          const gr = ctx2.createRadialGradient(0, 0, r * 0.04, 0, 0, half * 0.96);
+        // 1. Brighter Incandescent Golden Aura Core (half-res cached for ultra-low CPU/RAM)
+        auraSprite = makeSprite(Math.ceil(S * 0.5), (ctx2, half) => {
+          const gr = ctx2.createRadialGradient(0, 0, half * 0.03, 0, 0, half * 0.96);
           gr.addColorStop(0, "rgba(255, 244, 185, 0.38)");
           gr.addColorStop(0.30, "rgba(255, 208, 72, 0.20)");
           gr.addColorStop(0.62, "rgba(210, 130, 10, 0.08)");
@@ -2200,6 +2202,88 @@
           drawSq(Math.PI / 4, r * 0.54);
         });
 
+        // Helper: Razor-sharp custom arcane vector glyphs (no missing boxes on mobile)
+        function drawArcaneGlyph(ctx2, kind, sz) {
+          ctx2.beginPath();
+          switch (kind % 6) {
+            case 0:
+              ctx2.moveTo(0, -sz); ctx2.lineTo(sz * 0.72, 0); ctx2.lineTo(0, sz); ctx2.lineTo(-sz * 0.72, 0); ctx2.closePath();
+              ctx2.stroke();
+              ctx2.beginPath(); ctx2.arc(0, 0, sz * 0.22, 0, Math.PI * 2); ctx2.fill();
+              break;
+            case 1:
+              ctx2.moveTo(-sz * 0.65, -sz); ctx2.lineTo(sz * 0.65, -sz); ctx2.lineTo(-sz * 0.65, sz); ctx2.lineTo(sz * 0.65, sz); ctx2.closePath();
+              ctx2.stroke();
+              break;
+            case 2:
+              ctx2.arc(0, 0, sz * 0.72, 0, Math.PI * 2);
+              ctx2.moveTo(0, -sz * 1.05); ctx2.lineTo(0, sz * 1.05);
+              ctx2.moveTo(-sz * 1.05, 0); ctx2.lineTo(sz * 1.05, 0);
+              ctx2.stroke();
+              break;
+            case 3:
+              ctx2.moveTo(0, -sz); ctx2.lineTo(0, sz);
+              ctx2.moveTo(-sz * 0.65, -sz * 0.15); ctx2.lineTo(0, -sz); ctx2.lineTo(sz * 0.65, -sz * 0.15);
+              ctx2.stroke();
+              break;
+            case 4:
+              ctx2.moveTo(-sz * 0.62, -sz * 0.25); ctx2.lineTo(0, -sz); ctx2.lineTo(sz * 0.62, -sz * 0.25);
+              ctx2.moveTo(-sz * 0.62, sz * 0.25); ctx2.lineTo(0, sz); ctx2.lineTo(sz * 0.62, sz * 0.25);
+              ctx2.stroke();
+              break;
+            case 5:
+              ctx2.moveTo(0, -sz); ctx2.lineTo(0, sz);
+              ctx2.moveTo(-sz * 0.68, -sz * 0.55); ctx2.lineTo(sz * 0.68, sz * 0.55);
+              ctx2.moveTo(sz * 0.68, -sz * 0.55); ctx2.lineTo(-sz * 0.68, sz * 0.55);
+              ctx2.stroke();
+              break;
+          }
+        }
+
+        function buildOrbitalCrossSprite(ringScale, glyphCount, dashed) {
+          return makeSprite(S, (ctx2) => {
+            const R1 = r * ringScale;
+            const R2 = R1 * 0.90;
+            glowRing(ctx2, R1, 2.4, 0.88, dashed ? [22, 10, 6, 10] : []);
+            glowRing(ctx2, R2, 1.5, 0.62);
+
+            // Vector arcane glyphs orbiting between the twin rails
+            ctx2.strokeStyle = "rgba(255, 240, 172, 0.9)";
+            ctx2.fillStyle = "rgba(255, 248, 214, 0.96)";
+            ctx2.lineWidth = 1.5;
+            ctx2.lineCap = "round";
+            const gSz = Math.max(5.5, r * 0.036);
+            const midR = (R1 + R2) * 0.5;
+            for (let i = 0; i < glyphCount; i++) {
+              const a = (i / glyphCount) * Math.PI * 2;
+              ctx2.save();
+              ctx2.translate(Math.cos(a) * midR, Math.sin(a) * midR);
+              ctx2.rotate(a + Math.PI / 2);
+              drawArcaneGlyph(ctx2, i, gSz);
+              ctx2.restore();
+            }
+
+            // 4 Blazing orbital pearls along the outer rail
+            for (let i = 0; i < 4; i++) {
+              const a = (i * Math.PI) / 2;
+              const px = Math.cos(a) * R1;
+              const py = Math.sin(a) * R1;
+              const dg = ctx2.createRadialGradient(px, py, 0, px, py, 16);
+              dg.addColorStop(0, "rgba(255, 255, 232, 1)");
+              dg.addColorStop(0.4, "rgba(255, 214, 88, 0.85)");
+              dg.addColorStop(1, "rgba(245, 185, 33, 0)");
+              ctx2.fillStyle = dg;
+              ctx2.beginPath();
+              ctx2.arc(px, py, 16, 0, Math.PI * 2);
+              ctx2.fill();
+            }
+          });
+        }
+
+        // 4b. Twin Criss-Crossing 3D Gyroscope Orbital Rings ("2 vòng xoay chéo nhau")
+        crossRingSpriteA = buildOrbitalCrossSprite(1.40, 16, false);
+        crossRingSpriteB = buildOrbitalCrossSprite(1.30, 12, true);
+
         // 5. Static Golden Analog Clock Dial (Roman numerals + 60 ticks + brighter bezel)
         dialSprite = makeSprite(S, (ctx2) => {
           glowRing(ctx2, r * 1.03, 3.0, 0.92);
@@ -2233,7 +2317,7 @@
       function resizeCanvas() {
         width = window.innerWidth;
         height = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, width < 720 ? 1 : 1.5);
+        dpr = 1; // Keep fill-rate cool & silky on PC & Mobile
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         canvas.style.width = width + "px";
@@ -2297,7 +2381,8 @@
 
         // Cached Aura
         if (auraSprite) {
-          ctx.drawImage(auraSprite, cx - auraSprite.width / 2, cy - auraSprite.height / 2);
+          const aw = auraSprite.width * 2;
+          ctx.drawImage(auraSprite, cx - aw / 2, cy - aw / 2, aw, aw);
         }
 
         ctx.save();
@@ -2326,6 +2411,27 @@
           ctx.rotate(-outerRot * 2.1);
           ctx.globalAlpha = 0.82;
           ctx.drawImage(innerStarSprite, -innerStarSprite.width / 2, -innerStarSprite.height / 2);
+          ctx.restore();
+        }
+
+        // Twin Criss-Crossing 3D Orbital Rings (swaying back & forth diagonally!)
+        const tSec = performance.now() * 0.001;
+        if (crossRingSpriteA) {
+          ctx.save();
+          ctx.rotate(0.46 + Math.sin(tSec * 0.55) * 0.14);
+          ctx.scale(1, 0.34 + Math.cos(tSec * 0.42) * 0.06);
+          ctx.rotate(outerRot * 2.4);
+          ctx.globalAlpha = 0.88;
+          ctx.drawImage(crossRingSpriteA, -crossRingSpriteA.width / 2, -crossRingSpriteA.height / 2);
+          ctx.restore();
+        }
+        if (crossRingSpriteB) {
+          ctx.save();
+          ctx.rotate(-0.46 - Math.sin(tSec * 0.48) * 0.14);
+          ctx.scale(1, 0.36 + Math.sin(tSec * 0.38) * 0.06);
+          ctx.rotate(-outerRot * 2.8);
+          ctx.globalAlpha = 0.82;
+          ctx.drawImage(crossRingSpriteB, -crossRingSpriteB.width / 2, -crossRingSpriteB.height / 2);
           ctx.restore();
         }
 
