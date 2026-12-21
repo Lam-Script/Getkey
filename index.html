@@ -1081,6 +1081,263 @@
       .live-clock-pill { flex-direction: column; gap: 2px; border-radius: 16px; }
       .live-clock-pill .date-txt { border-left: none; padding-left: 0; }
     }
+
+    /* ===== ❄ ROYAL CHRISTMAS CRIMSON & FROST GOLD THEME ❄ ===== */
+    :root {
+      --bg: #100205;
+      --card: rgba(28, 6, 11, 0.88);
+      --card-deep: rgba(16, 3, 6, 0.88);
+      --border: rgba(248, 113, 113, 0.48);
+      --border-strong: rgba(255, 77, 109, 0.90);
+      --border-soft: rgba(248, 113, 113, 0.30);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(220, 38, 38, 0.30), transparent 48%),
+        radial-gradient(circle at 16% 74%, rgba(185, 28, 28, 0.22), transparent 42%),
+        radial-gradient(circle at 84% 70%, rgba(244, 63, 94, 0.18), transparent 42%),
+        linear-gradient(180deg, #160306 0%, #24050a 48%, #0d0204 100%) !important;
+    }
+
+    /* Animated running Ruby-Red & Frost-Gold border! */
+    .gold-run::before {
+      background: conic-gradient(
+        from var(--gold-ang),
+        rgba(220, 38, 38, 0.18) 0deg,
+        rgba(255, 224, 228, 0.98) 46deg,
+        rgba(255, 77, 109, 0.95) 86deg,
+        rgba(220, 38, 38, 0.14) 150deg,
+        rgba(255, 208, 89, 0.16) 220deg,
+        rgba(255, 110, 128, 0.92) 280deg,
+        rgba(220, 38, 38, 0.18) 360deg
+      ) !important;
+    }
+
+    .topbar,
+    .panel,
+    .side-card,
+    .clock-pill,
+    .yt-card,
+    .yt-toggle-pill,
+    .yt-expand-btn {
+      background: rgba(28, 6, 11, 0.90) !important;
+      border-color: rgba(248, 113, 113, 0.48) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), 0 0 22px rgba(220, 38, 38, 0.24) !important;
+    }
+
+    .clock-pill {
+      border-color: rgba(255, 77, 109, 0.78) !important;
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.40) !important;
+    }
+
+    .step-btn.active,
+    .step-pill.active,
+    .btn-primary,
+    .btn-gold {
+      background: linear-gradient(135deg, #ff5d73 0%, #dc2626 52%, #991b1b 100%) !important;
+      color: #fff8f5 !important;
+      border-color: rgba(254, 202, 202, 0.62) !important;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.48), 0 0 20px rgba(255, 77, 109, 0.36) !important;
+    }
+
+    .step-btn.active:hover,
+    .btn-primary:hover,
+    .btn-gold:hover {
+      box-shadow: 0 10px 30px rgba(239, 68, 68, 0.66), 0 0 28px rgba(255, 107, 129, 0.52) !important;
+      filter: brightness(1.08);
+    }
+
+    .btn-ghost,
+    .btn-secondary {
+      border-color: rgba(252, 165, 165, 0.42) !important;
+      background: rgba(45, 8, 14, 0.72) !important;
+    }
+
+    .btn-ghost:hover,
+    .btn-secondary:hover {
+      border-color: #ff6b81 !important;
+      background: rgba(185, 28, 28, 0.32) !important;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.38) !important;
+    }
+
+    .key-box,
+    .link-item,
+    .math-box,
+    .hist-item {
+      background: rgba(20, 4, 8, 0.86) !important;
+      border-color: rgba(248, 113, 113, 0.36) !important;
+    }
+
+    .link-item:hover {
+      border-color: #ff6b81 !important;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.32) !important;
+    }
+
+    .opt-btn:hover,
+    .opt-btn.selected {
+      border-color: #ff5d73 !important;
+      background: rgba(220, 38, 38, 0.30) !important;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.42) !important;
+    }
+
+    input[type="range"] {
+      accent-color: #ff4d6d !important;
+    }
+
+    /* ===== Authentic reCAPTCHA-Style LAM GUARD Widget ===== */
+    .lg-widget {
+      background: linear-gradient(180deg, rgba(250, 248, 248, 0.96) 0%, rgba(238, 232, 234, 0.96) 100%) !important;
+      border: 1px solid #d3d3d3 !important;
+      border-radius: 6px !important;
+      color: #222 !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 22px rgba(239, 68, 68, 0.16) !important;
+      max-width: 380px;
+      margin: 14px auto 12px !important;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease !important;
+    }
+
+    .lg-widget:hover {
+      border-color: #ff4d6d !important;
+      box-shadow: 0 0 0 1.5px rgba(255, 224, 230, 0.72), 0 0 24px rgba(255, 77, 109, 0.52), 0 6px 20px rgba(0, 0, 0, 0.42) !important;
+    }
+
+    .lg-bar {
+      padding: 12px 14px !important;
+      background: transparent !important;
+    }
+
+    .lg-check {
+      width: 28px !important;
+      height: 28px !important;
+      border: 2px solid #b5b5b5 !important;
+      border-radius: 3px !important;
+      background: #ffffff !important;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.10) !important;
+    }
+
+    .lg-bar:hover .lg-check {
+      border-color: #6b7280 !important;
+    }
+
+    .lg-label {
+      color: #1f2937 !important;
+      font-weight: 700 !important;
+      font-size: 0.92rem !important;
+    }
+
+    .lg-sub {
+      color: #6b7280 !important;
+      font-size: 0.74rem !important;
+    }
+
+    .lg-brand {
+      color: #4b5563 !important;
+      font-size: 0.65rem !important;
+      text-align: center !important;
+      line-height: 1.2 !important;
+    }
+
+    .lg-brand .lg-shield path:first-child {
+      fill: rgba(220, 38, 38, 0.16) !important;
+      stroke: #dc2626 !important;
+    }
+
+    .lg-brand .lg-shield path:last-child {
+      stroke: #dc2626 !important;
+    }
+
+    .lg-drawer {
+      background: rgba(26, 5, 10, 0.96) !important;
+      border-top: 2px solid #ef4444 !important;
+      color: #fff5f5 !important;
+      border-radius: 0 0 5px 5px !important;
+    }
+
+    .lg-widget.verified .lg-check {
+      background: #10b981 !important;
+      border-color: #059669 !important;
+    }
+
+    .lg-widget.verified .lg-label {
+      color: #065f46 !important;
+    }
+
+    /* ===== Bright Index-Style Hover Borders Across Get Key ===== */
+    .topbar,
+    .panel,
+    .side-card,
+    .clock-pill,
+    .link-item,
+    .hist-item,
+    .math-box,
+    .key-box,
+    .opt-btn {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease !important;
+    }
+
+    .topbar:hover,
+    .panel:hover,
+    .side-card:hover,
+    .clock-pill:hover,
+    .link-item:hover,
+    .hist-item:hover,
+    .math-box:hover,
+    .key-box:hover {
+      border-color: #ffb3c1 !important;
+      box-shadow:
+        0 0 0 1.5px rgba(255, 224, 230, 0.72),
+        0 0 26px rgba(255, 77, 109, 0.68),
+        0 0 46px rgba(220, 38, 38, 0.38),
+        0 14px 36px rgba(0, 0, 0, 0.56) !important;
+    }
+
+    /* Floating Lite Mode (Giảm lag) Pill — Bottom-Right */
+    .lite-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 62;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 77, 109, 0.65);
+      background: rgba(30, 5, 10, 0.94);
+      color: #fff5f5;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.62), 0 0 18px rgba(220, 38, 38, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .lite-fab:hover {
+      transform: translateY(-2px);
+      border-color: #ffb3c1;
+      box-shadow: 0 0 0 1.5px rgba(255, 224, 230, 0.65), 0 0 22px rgba(255, 77, 109, 0.52);
+    }
+
+    .lite-fab.on {
+      background: linear-gradient(135deg, #10b981, #047857);
+      border-color: rgba(167, 243, 208, 0.72);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.48);
+    }
+
+    .lite-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .lite-fab.on .lite-dot {
+      background: #d1fae5;
+      box-shadow: 0 0 10px #fff;
+    }
   </style>
 </head>
 <body>
@@ -1307,6 +1564,12 @@
           <div class="promo-sub">Đối tác đồng hành cùng Lam Hub — khám phá thêm công cụ &amp; dự án hay.</div>
           <div class="promo-cta">Ghé thăm ngay →</div>
         </a>
+        <a class="promo-card" href="https://devxmc-launcher.wispbyte.app/" target="_blank" rel="noopener noreferrer">
+          <span class="promo-badge pt">Nhà tài trợ</span>
+          <div class="promo-title">DevXMC Launcher</div>
+          <div class="promo-sub">Nhà tài trợ mới đồng hành cùng Lam Hub — khám phá ngay!</div>
+          <div class="promo-cta">Ghé thăm ngay →</div>
+        </a>
         <a class="promo-card" href="https://lamhubvn.mooo.com/" target="_blank" rel="noopener noreferrer">
           <span class="promo-badge">Trang chủ</span>
           <div class="promo-title">Lam Hub Hoàng Kim</div>
@@ -1362,6 +1625,12 @@
       </button>
     </div>
   </div>
+
+  <!-- Floating Lite Mode / Giảm Lag Toggle (Bottom-Right) -->
+  <button type="button" class="lite-fab" id="liteFabBtn" aria-pressed="false" title="Bật/tắt chế độ giảm lag">
+    <span class="lite-dot" aria-hidden="true"></span>
+    <span id="liteFabLabel">⚡ Siêu mượt (Lite): Tắt</span>
+  </button>
 
   <script>
     (function () {
@@ -2084,8 +2353,14 @@
       let outerGearSprite = null;
       let outerRuneSprite = null;
       let innerStarSprite = null;
-      let crossRingSpriteA = null;
-      let crossRingSpriteB = null;
+      let santaSprite = null;
+      let reindeerSprite = null;
+      let redAuraSprite = null;
+      let redShockSprite = null;
+      let snowSprite = null;
+      let centerStarSprite = null;
+      let whiteRingSprite = null;
+      let hnyRingSprite = null;
 
       const SEAL_GLYPHS = ["✦", "◈", "⬡", "☉", "✧", "⬢", "◇", "✶"];
 
@@ -2280,9 +2555,185 @@
           });
         }
 
-        // 4b. Twin Criss-Crossing 3D Gyroscope Orbital Rings ("2 vòng xoay chéo nhau")
-        crossRingSpriteA = buildOrbitalCrossSprite(1.40, 16, false);
-        crossRingSpriteB = buildOrbitalCrossSprite(1.30, 12, true);
+        // 4b. Cached Santa Claus Sleigh & Rudolph Reindeer Sprites (replacing the 2 old rings!)
+        santaSprite = makeSprite(96, (g) => {
+          const sg = g.createRadialGradient(0, 0, 4, 0, 0, 44);
+          sg.addColorStop(0, "rgba(255, 224, 150, 0.58)");
+          sg.addColorStop(0.5, "rgba(239, 68, 68, 0.28)");
+          sg.addColorStop(1, "rgba(239, 68, 68, 0)");
+          g.fillStyle = sg;
+          g.beginPath(); g.arc(0, 0, 44, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = "#ffd059"; g.lineWidth = 2.8; g.lineCap = "round";
+          g.beginPath(); g.moveTo(-22, 14); g.lineTo(18, 14); g.quadraticCurveTo(26, 14, 24, 7); g.stroke();
+          g.lineWidth = 2;
+          g.beginPath(); g.moveTo(-12, 14); g.lineTo(-10, 7); g.moveTo(10, 14); g.lineTo(10, 7); g.stroke();
+          g.fillStyle = "#dc2626"; g.strokeStyle = "#ffe699"; g.lineWidth = 1.6;
+          g.beginPath(); g.moveTo(-20, 7); g.lineTo(-22, -6); g.quadraticCurveTo(-14, -10, -8, -4); g.lineTo(10, -2); g.quadraticCurveTo(20, -2, 22, -8); g.lineTo(18, 7); g.closePath(); g.fill(); g.stroke();
+          g.fillStyle = "#b45309"; g.beginPath(); g.arc(-12, -9, 7, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#10b981"; g.fillRect(-10, -16, 5, 5);
+          g.fillStyle = "#ef4444"; g.beginPath(); g.arc(2, -7, 8, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#fde6c4"; g.beginPath(); g.arc(3, -16, 5.5, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#ffffff"; g.beginPath(); g.arc(5, -13, 4.5, 0, Math.PI); g.fill();
+          g.fillStyle = "#dc2626"; g.beginPath(); g.moveTo(-3, -19); g.lineTo(9, -19); g.lineTo(-4, -27); g.closePath(); g.fill();
+          g.fillStyle = "#ffffff"; g.beginPath(); g.arc(-5, -27, 2.5, 0, Math.PI * 2); g.fill();
+        });
+
+        reindeerSprite = makeSprite(86, (g) => {
+          const rg = g.createRadialGradient(0, 0, 4, 0, 0, 40);
+          rg.addColorStop(0, "rgba(255, 220, 226, 0.48)");
+          rg.addColorStop(0.55, "rgba(239, 68, 68, 0.22)");
+          rg.addColorStop(1, "rgba(239, 68, 68, 0)");
+          g.fillStyle = rg;
+          g.beginPath(); g.arc(0, 0, 40, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = "#fde68a"; g.lineWidth = 2.0; g.lineCap = "round";
+          g.beginPath(); g.moveTo(10, -10); g.lineTo(14, -21); g.moveTo(12, -16); g.lineTo(7, -20); g.moveTo(13, -15); g.lineTo(18, -19); g.moveTo(7, -10); g.lineTo(5, -18); g.stroke();
+          g.strokeStyle = "#b45309"; g.lineWidth = 3.0;
+          g.beginPath(); g.moveTo(-10, 4); g.lineTo(-20, 12); g.moveTo(-4, 5); g.lineTo(-10, 14); g.moveTo(8, 4); g.lineTo(18, 11); g.moveTo(12, 3); g.lineTo(22, 6); g.stroke();
+          g.fillStyle = "#b45309"; g.beginPath(); g.ellipse(0, 1, 14, 7.5, -0.1, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = "#ef4444"; g.lineWidth = 3.2; g.beginPath(); g.moveTo(8, -4); g.lineTo(12, 3); g.stroke();
+          g.fillStyle = "#d97706"; g.beginPath(); g.ellipse(13, -7, 7, 5, -0.25, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#fff7ed"; g.beginPath(); g.arc(-14, -2, 3.2, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#ff4d6d"; g.beginPath(); g.arc(20, -6, 3.4, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "rgba(255, 220, 226, 0.9)"; g.beginPath(); g.arc(19.2, -6.8, 1.2, 0, Math.PI * 2); g.fill();
+        });
+
+        // 4c. Ruby-Red Hover Aura (glows bright red when hovering near the clock!)
+        redAuraSprite = makeSprite(Math.ceil(S * 0.5), (ctx2, half) => {
+          const gr = ctx2.createRadialGradient(0, 0, half * 0.04, 0, 0, half * 0.96);
+          gr.addColorStop(0, "rgba(255, 110, 128, 0.56)");
+          gr.addColorStop(0.30, "rgba(239, 35, 60, 0.34)");
+          gr.addColorStop(0.62, "rgba(185, 28, 28, 0.14)");
+          gr.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx2.fillStyle = gr;
+          ctx2.fillRect(-half, -half, half * 2, half * 2);
+        });
+
+        // 4d. Smooth Saturn-Style Tilted Planetary Ring (no flashing/jitter!)
+        redShockSprite = makeSprite(540, (ctx2, half) => {
+          const R = half * 0.88;
+          ctx2.beginPath();
+          ctx2.arc(0, 0, R * 0.86, 0, Math.PI * 2);
+          ctx2.strokeStyle = "rgba(239, 68, 68, 0.22)";
+          ctx2.lineWidth = 38;
+          ctx2.stroke();
+          ctx2.beginPath();
+          ctx2.arc(0, 0, R * 0.76, 0, Math.PI * 2);
+          ctx2.strokeStyle = "rgba(255, 220, 226, 0.56)";
+          ctx2.lineWidth = 6;
+          ctx2.stroke();
+          ctx2.beginPath();
+          ctx2.arc(0, 0, R * 0.90, 0, Math.PI * 2);
+          ctx2.strokeStyle = "rgba(255, 77, 109, 0.74)";
+          ctx2.lineWidth = 9;
+          ctx2.stroke();
+          ctx2.strokeStyle = "rgba(255, 245, 240, 0.94)";
+          ctx2.lineWidth = 2.2;
+          ctx2.stroke();
+          ctx2.beginPath();
+          ctx2.arc(0, 0, R * 0.98, 0, Math.PI * 2);
+          ctx2.strokeStyle = "rgba(255, 214, 130, 0.44)";
+          ctx2.lineWidth = 2.2;
+          ctx2.stroke();
+        });
+
+        // 4d2. Center Radiant Golden 5-Point Star
+        centerStarSprite = makeSprite(140, (ctx2) => {
+          const glow = ctx2.createRadialGradient(0, 0, 4, 0, 0, 62);
+          glow.addColorStop(0, "rgba(255, 250, 210, 0.94)");
+          glow.addColorStop(0.35, "rgba(255, 208, 70, 0.45)");
+          glow.addColorStop(1, "rgba(255, 180, 20, 0)");
+          ctx2.fillStyle = glow;
+          ctx2.beginPath();
+          ctx2.arc(0, 0, 62, 0, Math.PI * 2);
+          ctx2.fill();
+
+          const outer = 34;
+          const inner = 14;
+          ctx2.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? outer : inner;
+            const ang = (i * Math.PI) / 5 - Math.PI / 2;
+            const px = Math.cos(ang) * rad;
+            const py = Math.sin(ang) * rad;
+            if (i === 0) ctx2.moveTo(px, py);
+            else ctx2.lineTo(px, py);
+          }
+          ctx2.closePath();
+          const starGrad = ctx2.createRadialGradient(0, -6, 2, 0, 0, outer);
+          starGrad.addColorStop(0, "#fffbe6");
+          starGrad.addColorStop(0.45, "#ffd059");
+          starGrad.addColorStop(1, "#c87d00");
+          ctx2.fillStyle = starGrad;
+          ctx2.fill();
+          ctx2.strokeStyle = "#fff8de";
+          ctx2.lineWidth = 1.6;
+          ctx2.stroke();
+        });
+
+        // 4d3. Crisp White Orbital Ring around the Center Star
+        whiteRingSprite = makeSprite(180, (ctx2) => {
+          ctx2.beginPath();
+          ctx2.arc(0, 0, 74, 0, Math.PI * 2);
+          ctx2.strokeStyle = "rgba(255, 255, 255, 0.26)";
+          ctx2.lineWidth = 8;
+          ctx2.stroke();
+          ctx2.strokeStyle = "rgba(255, 255, 255, 0.94)";
+          ctx2.lineWidth = 2.1;
+          ctx2.stroke();
+          ctx2.beginPath();
+          ctx2.arc(74, 0, 3.6, 0, Math.PI * 2);
+          ctx2.fillStyle = "#ffffff";
+          ctx2.fill();
+          ctx2.beginPath();
+          ctx2.arc(-74, 0, 2.8, 0, Math.PI * 2);
+          ctx2.fillStyle = "rgba(255, 255, 255, 0.85)";
+          ctx2.fill();
+        });
+
+        // 4d4. Curved HAPPY NEW YEAR 2027 Outer Inscription Ring
+        hnyRingSprite = makeSprite(S, (ctx2) => {
+          glowRing(ctx2, r * 1.15, 1.5, 0.56);
+          glowRing(ctx2, r * 1.03, 1.1, 0.42, [10, 8]);
+          const HNY_TEXT = "•  HAPPY NEW YEAR 2027  •  MERRY CHRISTMAS  •  HAPPY NEW YEAR  •  LAM HUB  ";
+          const chars = HNY_TEXT.split("");
+          const rad = r * 1.09;
+          ctx2.fillStyle = "rgba(255, 240, 190, 0.94)";
+          ctx2.font = `700 ${Math.max(9, Math.round(r * 0.056))}px "Be Vietnam Pro", Georgia, serif`;
+          ctx2.textAlign = "center";
+          ctx2.textBaseline = "middle";
+          for (let i = 0; i < chars.length; i++) {
+            const a = (i / chars.length) * Math.PI * 2;
+            ctx2.save();
+            ctx2.rotate(a);
+            ctx2.fillText(chars[i], 0, -rad);
+            ctx2.restore();
+          }
+        });
+
+        // 4e. Cached Falling Snowflake Sprite
+        snowSprite = makeSprite(32, (g) => {
+          const sg = g.createRadialGradient(0, 0, 0, 0, 0, 15);
+          sg.addColorStop(0, "rgba(255, 255, 255, 1)");
+          sg.addColorStop(0.38, "rgba(248, 252, 255, 0.92)");
+          sg.addColorStop(0.72, "rgba(255, 232, 236, 0.34)");
+          sg.addColorStop(1, "rgba(255, 255, 255, 0)");
+          g.fillStyle = sg;
+          g.beginPath();
+          g.arc(0, 0, 15, 0, Math.PI * 2);
+          g.fill();
+          g.strokeStyle = "rgba(255, 255, 255, 0.98)";
+          g.lineWidth = 1.6;
+          g.lineCap = "round";
+          for (let i = 0; i < 3; i++) {
+            g.save();
+            g.rotate((i * Math.PI) / 3);
+            g.beginPath();
+            g.moveTo(0, -8.5);
+            g.lineTo(0, 8.5);
+            g.stroke();
+            g.restore();
+          }
+        });
 
         // 5. Static Golden Analog Clock Dial (Roman numerals + 60 ticks + brighter bezel)
         dialSprite = makeSprite(S, (ctx2) => {
@@ -2351,7 +2802,26 @@
       let outerRot = 0;
       let lastTime = performance.now();
 
+      let liteMode = false;
+      const liteFabBtn = document.getElementById("liteFabBtn");
+      const liteFabLabel = document.getElementById("liteFabLabel");
+      if (liteFabBtn) {
+        liteFabBtn.addEventListener("click", () => {
+          liteMode = !liteMode;
+          liteFabBtn.classList.toggle("on", liteMode);
+          liteFabBtn.setAttribute("aria-pressed", String(liteMode));
+          if (liteFabLabel) liteFabLabel.textContent = liteMode ? "⚡ Siêu mượt (Lite): Bật" : "⚡ Siêu mượt (Lite): Tắt";
+          playTone(liteMode ? 720 : 480, 0.08);
+        });
+      }
+
+      let lastClockTs = 0;
       function renderClock(nowMs) {
+        if (nowMs && nowMs - lastClockTs < 30) {
+          requestAnimationFrame(renderClock);
+          return;
+        }
+        lastClockTs = nowMs || performance.now();
         if (document.hidden) {
           lastTime = nowMs;
           requestAnimationFrame(renderClock);
@@ -2359,7 +2829,8 @@
         }
         const dt = Math.min((nowMs - lastTime) / 1000, 0.05);
         lastTime = nowMs;
-        outerRot += dt * 0.08;
+        hoverBoost += ((isHoveringClock ? 1 : 0) - hoverBoost) * 0.08;
+        outerRot += dt * 0.08 * (1 + hoverBoost * 2.8);
 
         const now = new Date();
         const ms = now.getMilliseconds();
@@ -2381,15 +2852,25 @@
 
         // Cached Aura
         if (auraSprite) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.35, 1 - hoverBoost * 0.45);
           const aw = auraSprite.width * 2;
           ctx.drawImage(auraSprite, cx - aw / 2, cy - aw / 2, aw, aw);
+          ctx.restore();
+        }
+        if (redAuraSprite) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.28 + hoverBoost * 0.72, 1);
+          const rw = redAuraSprite.width * 2 * (1.02 + hoverBoost * 0.14);
+          ctx.drawImage(redAuraSprite, cx - rw / 2, cy - rw / 2, rw, rw);
+          ctx.restore();
         }
 
         ctx.save();
         ctx.translate(cx, cy);
 
         // Counter-rotating supreme outer rune ring
-        if (outerRuneSprite) {
+        if (!liteMode && outerRuneSprite) {
           ctx.save();
           ctx.rotate(-outerRot * 0.95);
           ctx.globalAlpha = 0.85;
@@ -2397,16 +2878,10 @@
           ctx.restore();
         }
 
-        // Rotating outer compass ring
-        if (outerGearSprite) {
-          ctx.save();
-          ctx.rotate(outerRot * 1.45);
-          ctx.drawImage(outerGearSprite, -outerGearSprite.width / 2, -outerGearSprite.height / 2);
-          ctx.restore();
-        }
+        // (outerGearSprite removed to keep clock lighter & smoother)
 
         // Inner rotating 8-point golden star seal
-        if (innerStarSprite) {
+        if (!liteMode && innerStarSprite) {
           ctx.save();
           ctx.rotate(-outerRot * 2.1);
           ctx.globalAlpha = 0.82;
@@ -2414,24 +2889,71 @@
           ctx.restore();
         }
 
-        // Twin Criss-Crossing 3D Orbital Rings (swaying back & forth diagonally!)
+        // 1 Orbiting Santa Claus Sleigh + 1 Orbiting Reindeer with smooth RED -> WHITE fading tails!
         const tSec = performance.now() * 0.001;
-        if (crossRingSpriteA) {
+        function drawClockCraft(orbitR, squash, tiltAngle, angle, dir, sprite) {
           ctx.save();
-          ctx.rotate(0.46 + Math.sin(tSec * 0.55) * 0.14);
-          ctx.scale(1, 0.34 + Math.cos(tSec * 0.42) * 0.06);
-          ctx.rotate(outerRot * 2.4);
-          ctx.globalAlpha = 0.88;
-          ctx.drawImage(crossRingSpriteA, -crossRingSpriteA.width / 2, -crossRingSpriteA.height / 2);
+          ctx.rotate(tiltAngle);
+          ctx.save();
+          ctx.scale(1, squash);
+          ctx.setLineDash([8, 12]);
+          ctx.beginPath();
+          ctx.arc(0, 0, orbitR, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255, 210, 216, 0.30)";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.restore();
+
+          const tailLen = 1.25;
+          const segs = 18;
+          for (let i = 0; i < segs; i++) {
+            const t0 = i / segs;
+            const t1 = (i + 1) / segs;
+            const a0 = angle - dir * tailLen * t0;
+            const a1 = angle - dir * tailLen * t1;
+            const gC = Math.round(48 + 207 * Math.pow(t0, 0.78));
+            const bC = Math.round(72 + 183 * Math.pow(t0, 0.78));
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(a0) * orbitR, Math.sin(a0) * orbitR * squash);
+            ctx.lineTo(Math.cos(a1) * orbitR, Math.sin(a1) * orbitR * squash);
+            ctx.strokeStyle = `rgb(255, ${gC}, ${bC})`;
+            ctx.globalAlpha = Math.pow(1 - t0, 1.15) * 0.92;
+            ctx.lineWidth = (1 - t0) * 7.5 + 1.5;
+            ctx.lineCap = "round";
+            ctx.stroke();
+          }
+
+          const px = Math.cos(angle) * orbitR;
+          const py = Math.sin(angle) * orbitR * squash;
+          const tx = -Math.sin(angle) * dir;
+          const ty = Math.cos(angle) * squash * dir;
+          const heading = Math.atan2(ty, tx);
+          ctx.globalAlpha = 1;
+          ctx.translate(px, py);
+          if (tx < 0) {
+            ctx.rotate(heading);
+            ctx.scale(1, -1);
+          } else {
+            ctx.rotate(heading);
+          }
+          const craftSize = Math.max(48, radius * 0.28);
+          ctx.drawImage(sprite, -craftSize / 2, -craftSize / 2, craftSize, craftSize);
           ctx.restore();
         }
-        if (crossRingSpriteB) {
+
+        if (santaSprite) {
+          drawClockCraft(radius * 1.36, 0.38, -0.24 + Math.sin(tSec * 0.5) * 0.05, outerRot * 5.2, 1, santaSprite);
+        }
+        if (reindeerSprite) {
+          drawClockCraft(radius * 1.24, 0.42, 0.28 - Math.sin(tSec * 0.55) * 0.05, -outerRot * 6.0 + 2.4, -1, reindeerSprite);
+        }
+
+        // Outer curved HAPPY NEW YEAR 2027 ring
+        if (!liteMode && hnyRingSprite) {
           ctx.save();
-          ctx.rotate(-0.46 - Math.sin(tSec * 0.48) * 0.14);
-          ctx.scale(1, 0.36 + Math.sin(tSec * 0.38) * 0.06);
-          ctx.rotate(-outerRot * 2.8);
-          ctx.globalAlpha = 0.82;
-          ctx.drawImage(crossRingSpriteB, -crossRingSpriteB.width / 2, -crossRingSpriteB.height / 2);
+          ctx.rotate(outerRot * 0.85);
+          ctx.globalAlpha = 0.88;
+          ctx.drawImage(hnyRingSprite, -hnyRingSprite.width / 2, -hnyRingSprite.height / 2);
           ctx.restore();
         }
 
@@ -2452,19 +2974,90 @@
         drawHand((smoothMin / 60) * Math.PI * 2, radius * 0.66, 18, 3.4, "rgba(255, 240, 178, 0.94)");
         drawHand((smoothSec / 60) * Math.PI * 2, radius * 0.82, 24, 1.8, "rgba(255, 198, 64, 0.98)");
 
-        // Center golden pin
-        ctx.beginPath();
-        ctx.arc(0, 0, 7, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffe699";
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#1a1104";
-        ctx.fill();
+        // Smooth Saturn-Style Planetary Ring orbiting gently (brighter & faster on hover, zero jitter!)
+        if (!liteMode && redShockSprite) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.42 + hoverBoost * 0.52, 0.95);
+          ctx.rotate(-0.34);
+          ctx.scale(1.18, 0.30);
+          ctx.rotate(outerRot * 2.2);
+          const rs = radius * 2.95;
+          ctx.drawImage(redShockSprite, -rs / 2, -rs / 2, rs, rs);
+          ctx.restore();
+        }
+
+        // Dead-Center Rotating Golden Star + 2 White Criss-Crossing Rings
+        const csSize = Math.max(76, radius * 0.44);
+        if (whiteRingSprite) {
+          ctx.save();
+          ctx.rotate(0.55);
+          ctx.scale(1, 0.42);
+          ctx.rotate(outerRot * 6.5);
+          ctx.drawImage(whiteRingSprite, -csSize * 0.72, -csSize * 0.72, csSize * 1.44, csSize * 1.44);
+          ctx.restore();
+
+          ctx.save();
+          ctx.rotate(-0.55);
+          ctx.scale(1, 0.42);
+          ctx.rotate(-outerRot * 7.8 + 1.1);
+          ctx.drawImage(whiteRingSprite, -csSize * 0.72, -csSize * 0.72, csSize * 1.44, csSize * 1.44);
+          ctx.restore();
+        }
+        if (centerStarSprite) {
+          ctx.save();
+          ctx.rotate(outerRot * 3.5);
+          ctx.drawImage(centerStarSprite, -csSize / 2, -csSize / 2, csSize, csSize);
+          ctx.restore();
+        }
 
         ctx.restore();
+
+        // Gentle Falling Christmas Snowflakes
+        if (snowSprite) {
+          const sLimit = liteMode ? Math.floor(snowflakes.length * 0.4) : snowflakes.length;
+          for (let i = 0; i < sLimit; i++) {
+            const f = snowflakes[i];
+            f.y += f.vy;
+            f.x += Math.sin(tSec * f.swaySpeed * 1000 + f.phase) * f.swayAmp;
+            if (f.y > height + 20 || f.x > width + 30) {
+              f.y = -20;
+              f.x = Math.random() * width;
+            }
+            if (f.x < -20) f.x = width + 18;
+            if (f.x > width + 20) f.x = -18;
+            ctx.globalAlpha = f.alpha;
+            ctx.drawImage(snowSprite, f.x - f.size / 2, f.y - f.size / 2, f.size, f.size);
+          }
+          ctx.globalAlpha = 1;
+        }
+
         requestAnimationFrame(renderClock);
       }
+
+      const SNOW_COUNT = width < 720 ? 48 : 84;
+      const snowflakes = Array.from({ length: SNOW_COUNT }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 10 + Math.random() * 14,
+        vy: 0.9 + Math.random() * 1.55,
+        swayAmp: 0.35 + Math.random() * 0.9,
+        swaySpeed: 0.0008 + Math.random() * 0.0018,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.68 + Math.random() * 0.32,
+      }));
+      let isHoveringClock = false;
+      let hoverBoost = 0;
+      window.addEventListener("pointermove", (e) => {
+        const dx = e.clientX - width * 0.5;
+        const dy = e.clientY - height * 0.5;
+        isHoveringClock = Math.hypot(dx, dy) < radius * 1.38;
+      }, { passive: true });
+      window.addEventListener("pointerleave", () => { isHoveringClock = false; }, { passive: true });
+      window.addEventListener("pointerdown", (e) => {
+        const dx = e.clientX - width * 0.5;
+        const dy = e.clientY - height * 0.5;
+        if (Math.hypot(dx, dy) < radius * 1.38) hoverBoost = 1.0;
+      }, { passive: true });
 
       requestAnimationFrame(renderClock);
     })();
