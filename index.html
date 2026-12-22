@@ -1544,9 +1544,12 @@
             </div>
           </div>
 
+          <div id="cfTurnstileWrap" style="display:none; justify-content:center; margin:12px 0;"></div>
+
           <div class="key-box gold-run" id="keyBox">
-            <div class="key-label">✦ KEY CỦA BẠN ĐÃ SẴN SÀNG ✦</div>
+            <div class="key-label">✦ KEY MÁY CHỦ ĐÃ SẴN SÀNG (24H) ✦</div>
             <div class="key-value" id="keyValue">LAMHUB-XXXXXXXXXX-XXXXXXXXXX</div>
+            <div id="keyExpiry" style="font-size:12px; color:#6ee7b7; font-weight:700; margin:-4px 0 12px;"></div>
             <div class="key-btns">
               <button type="button" class="btn-action" id="copyKeyBtn" style="padding:12px;">📋 Copy Key</button>
               <button type="button" class="btn-ghost" id="newKeyBtn">🔄 Tạo Key Mới</button>
@@ -1723,28 +1726,38 @@
         const listEl = document.getElementById("histListTop");
         if (countEl) countEl.textContent = String(historyList.length);
         if (!listEl) return;
+        listEl.textContent = "";
         if (!historyList.length) {
-          listEl.innerHTML = '<div class="history-empty">Chưa có key nào được tạo trên trình duyệt này.</div>';
+          const empty = document.createElement("div");
+          empty.className = "history-empty";
+          empty.textContent = "Chưa có key nào được tạo trên trình duyệt này.";
+          listEl.appendChild(empty);
           return;
         }
-        listEl.innerHTML = historyList.map((item, i) => `
-          <div class="history-item">
-            <span class="history-key">${item.key}</span>
-            <div class="history-meta">
-              <span>${item.time}</span>
-              <button type="button" class="mini-copy" data-idx="${i}">Copy</button>
-            </div>
-          </div>
-        `).join("");
-        listEl.querySelectorAll(".mini-copy").forEach((btn) => {
+        historyList.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-item";
+          const kSpan = document.createElement("span");
+          kSpan.className = "history-key";
+          kSpan.textContent = String(item.key || "");
+          const meta = document.createElement("div");
+          meta.className = "history-meta";
+          const tSpan = document.createElement("span");
+          tSpan.textContent = String(item.time || "");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mini-copy";
+          btn.textContent = "Copy";
           btn.addEventListener("click", () => {
-            const idx = Number(btn.getAttribute("data-idx"));
-            if (historyList[idx]) {
-              copyStr(historyList[idx].key);
-              btn.textContent = "Đã copy!";
-              setTimeout(() => (btn.textContent = "Copy"), 1200);
-            }
+            copyStr(String(item.key || ""));
+            btn.textContent = "Đã copy!";
+            setTimeout(() => (btn.textContent = "Copy"), 1200);
           });
+          meta.appendChild(tSpan);
+          meta.appendChild(btn);
+          row.appendChild(kSpan);
+          row.appendChild(meta);
+          listEl.appendChild(row);
         });
       }
       renderHistory();
@@ -2069,7 +2082,29 @@
       renderMath();
       document.getElementById("t3Next").addEventListener("click", () => goStep(4));
 
-      // ---------- Tab 4: Progress + Final LAM GUARD + Key Generation ----------
+      // ---------- Tab 4: REAL Server Key API (Cloudflare Workers + KV + HMAC) ----------
+      // Nếu chạy trực tiếp trên Cloudflare Worker (same-origin) -> tự dùng ""
+      // Nếu host riêng tại lamhubgetkey.mooo.com -> đổi thành "https://<ten-worker>.workers.dev"
+      const KEY_API = window.__LAMHUB_KEY_API__ || (location.hostname.endsWith(".workers.dev") ? "" : "https://snowy-disk-4263.anlamnguyen2k12.workers.dev");
+      const TURNSTILE_SITE_KEY = window.__LAMHUB_TURNSTILE_KEY__ || "";
+      const API_ERR = {
+        session_invalid: "Phiên không hợp lệ. Hãy bấm Tạo Key Mới hoặc tải lại trang.",
+        session_expired: "Phiên đã hết hạn hoặc đã dùng rồi. Hãy tải lại trang.",
+        ip_mismatch: "Phiên không khớp IP/trình duyệt. Vui lòng tải lại trang.",
+        too_fast: "Bạn thao tác quá nhanh. Chờ thêm vài giây rồi thử lại.",
+        cooldown: "IP này vừa lấy key rồi. Vui lòng thử lại sau 10 phút.",
+        daily_limit: "IP này đã đạt giới hạn 3 key trong 24 giờ.",
+        rate_limited: "Bạn gửi yêu cầu quá liên tục. Vui lòng chờ ít phút.",
+        captcha_failed: "Xác minh Turnstile thất bại. Hãy làm lại.",
+        origin_denied: "Tên miền hiện tại chưa được cấp phép trên Worker.",
+        server_misconfigured: "Máy chủ chưa gắn KV KEYS hoặc secret SESSION_SECRET.",
+      };
+
+      let sessionToken = null;
+      let turnstileRequired = false;
+      let cfCaptchaToken = "";
+      let expireTimer = null;
+      let issuingKey = false;
       let tab4Started = false;
       let currentKey = "";
       const loadWrap = document.getElementById("loadWrap");
@@ -2078,27 +2113,117 @@
       const cap4Box = document.getElementById("cap4Box");
       const keyBox = document.getElementById("keyBox");
       const keyValue = document.getElementById("keyValue");
+      const keyExpiry = document.getElementById("keyExpiry");
+      const cfTurnstileWrap = document.getElementById("cfTurnstileWrap");
 
-      function genChunk(len) {
-        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        let out = "";
-        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
-        return out;
+      async function startServerSession() {
+        try {
+          const res = await fetch(KEY_API + "/api/start", { method: "POST" });
+          const data = await res.json();
+          if (!res.ok || !data.token) {
+            throw new Error(API_ERR[data.error] || data.error || "Không tạo được phiên");
+          }
+          sessionToken = data.token;
+          turnstileRequired = Boolean(data.turnstileRequired);
+          if (turnstileRequired && TURNSTILE_SITE_KEY && cfTurnstileWrap) {
+            cfTurnstileWrap.style.display = "flex";
+            if (!document.getElementById("cfTurnstileScript")) {
+              const s = document.createElement("script");
+              s.id = "cfTurnstileScript";
+              s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+              s.async = true;
+              s.defer = true;
+              s.onload = () => {
+                if (window.turnstile) {
+                  window.turnstile.render(cfTurnstileWrap, {
+                    sitekey: TURNSTILE_SITE_KEY,
+                    callback: (tok) => { cfCaptchaToken = tok; },
+                    "expired-callback": () => { cfCaptchaToken = ""; },
+                  });
+                }
+              };
+              document.head.appendChild(s);
+            }
+          }
+          return true;
+        } catch (err) {
+          showMsg("t1Msg", "⚠ Chưa kết nối được máy chủ key: " + err.message, "bad");
+          return false;
+        }
+      }
+      startServerSession();
+
+      function startKeyExpiryTimer(expiresMs) {
+        if (expireTimer) clearInterval(expireTimer);
+        if (!keyExpiry) return;
+        const tick = () => {
+          const left = Math.floor((expiresMs - Date.now()) / 1000);
+          if (left <= 0) {
+            clearInterval(expireTimer);
+            keyExpiry.textContent = "Key đã hết hạn — hãy lấy key mới.";
+            keyExpiry.style.color = "#fca5a5";
+            return;
+          }
+          const h = Math.floor(left / 3600);
+          const m = Math.floor((left % 3600) / 60);
+          const s = left % 60;
+          keyExpiry.style.color = "#6ee7b7";
+          keyExpiry.textContent = `⏳ Còn hiệu lực: ${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s (gắn 1 UserId)`;
+        };
+        tick();
+        expireTimer = setInterval(tick, 1000);
       }
 
-      function revealKey() {
-        currentKey = `LAMHUB-${genChunk(10)}-${genChunk(10)}`;
-        keyValue.textContent = currentKey;
-        cap4Box.style.display = "none";
-        keyBox.classList.add("show");
-        showMsg("t4Msg", "✦ Đã tạo key thành công! Sao chép và dán vào Key Gate nhé.", "ok");
-        const now = new Date();
-        const ts = now.toLocaleTimeString("vi-VN", { hour12: false }) + " " + now.toLocaleDateString("vi-VN");
-        historyList.unshift({ key: currentKey, time: ts });
-        historyList = historyList.slice(0, 5);
-        saveHistory();
-        renderHistory();
-        playTone(880, 0.22);
+      async function revealKey() {
+        if (issuingKey) return;
+        if (!sessionToken) {
+          const okStart = await startServerSession();
+          if (!okStart) {
+            cap4Guard.reset();
+            showMsg("t4Msg", "Chưa có phiên hợp lệ từ máy chủ. Kiểm tra kết nối rồi thử lại.", "bad");
+            return;
+          }
+        }
+        if (turnstileRequired && !cfCaptchaToken) {
+          cap4Guard.reset();
+          showMsg("t4Msg", "Vui lòng tick xác minh Cloudflare Turnstile phía trên trước!", "bad");
+          return;
+        }
+        issuingKey = true;
+        showMsg("t4Msg", "Đang xin cấp key thật từ máy chủ Cloudflare...", "");
+        try {
+          const res = await fetch(KEY_API + "/api/issue", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token: sessionToken, captchaToken: cfCaptchaToken }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.key) {
+            const baseMsg = API_ERR[data.error] || data.error || "Không cấp được key";
+            throw new Error(data.remain ? `${baseMsg} (còn ${data.remain}s)` : baseMsg);
+          }
+          currentKey = data.key;
+          sessionToken = null;
+          keyValue.textContent = currentKey;
+          cap4Box.style.display = "none";
+          if (cfTurnstileWrap) cfTurnstileWrap.style.display = "none";
+          keyBox.classList.add("show");
+          if (data.expires) startKeyExpiryTimer(Number(data.expires));
+          showMsg("t4Msg", "✦ Đã cấp key thật thành công (24h)! Copy dán vào LamHub v4.6 nhé.", "ok");
+          const now = new Date();
+          const ts = now.toLocaleTimeString("vi-VN", { hour12: false }) + " " + now.toLocaleDateString("vi-VN");
+          historyList.unshift({ key: currentKey, time: ts });
+          historyList = historyList.slice(0, 5);
+          saveHistory();
+          renderHistory();
+          playTone(880, 0.22);
+        } catch (err) {
+          cap4Guard.reset();
+          showMsg("t4Msg", "✗ " + err.message, "bad");
+          playTone(240, 0.16, "triangle");
+        } finally {
+          issuingKey = false;
+        }
       }
 
       const cap4Guard = createLamGuard("cap4", () => {
@@ -2113,7 +2238,7 @@
         const tm = setInterval(() => {
           pct += 10;
           barFill.style.width = Math.min(pct, 100) + "%";
-          loadStatus.textContent = pct < 100 ? `Đang khởi tạo bảo mật (${pct}%)...` : "Sẵn sàng xác minh cuối!";
+          loadStatus.textContent = pct < 100 ? `Đang xác thực phiên HMAC (${pct}%)...` : "Sẵn sàng xác minh cuối!";
           if (pct >= 100) {
             clearInterval(tm);
             setTimeout(() => {
@@ -2168,6 +2293,11 @@
         cap4Guard.reset();
         tab4Started = false;
 
+        if (expireTimer) { clearInterval(expireTimer); expireTimer = null; }
+        if (keyExpiry) keyExpiry.textContent = "";
+        cfCaptchaToken = "";
+        sessionToken = null;
+        startServerSession();
         goStep(1);
         showMsg("t1Msg", "Đã đặt lại từ đầu! Hoàn thành đủ 4 bước để nhận key mới.", "");
       });
