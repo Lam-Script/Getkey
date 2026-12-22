@@ -1544,12 +1544,9 @@
             </div>
           </div>
 
-          <div id="cfTurnstileWrap" style="display:none; justify-content:center; margin:12px 0;"></div>
-
           <div class="key-box gold-run" id="keyBox">
-            <div class="key-label">✦ KEY MÁY CHỦ ĐÃ SẴN SÀNG (24H) ✦</div>
+            <div class="key-label">✦ KEY CỦA BẠN ĐÃ SẴN SÀNG ✦</div>
             <div class="key-value" id="keyValue">LAMHUB-XXXXXXXXXX-XXXXXXXXXX</div>
-            <div id="keyExpiry" style="font-size:12px; color:#6ee7b7; font-weight:700; margin:-4px 0 12px;"></div>
             <div class="key-btns">
               <button type="button" class="btn-action" id="copyKeyBtn" style="padding:12px;">📋 Copy Key</button>
               <button type="button" class="btn-ghost" id="newKeyBtn">🔄 Tạo Key Mới</button>
@@ -1726,38 +1723,28 @@
         const listEl = document.getElementById("histListTop");
         if (countEl) countEl.textContent = String(historyList.length);
         if (!listEl) return;
-        listEl.textContent = "";
         if (!historyList.length) {
-          const empty = document.createElement("div");
-          empty.className = "history-empty";
-          empty.textContent = "Chưa có key nào được tạo trên trình duyệt này.";
-          listEl.appendChild(empty);
+          listEl.innerHTML = '<div class="history-empty">Chưa có key nào được tạo trên trình duyệt này.</div>';
           return;
         }
-        historyList.forEach((item) => {
-          const row = document.createElement("div");
-          row.className = "history-item";
-          const kSpan = document.createElement("span");
-          kSpan.className = "history-key";
-          kSpan.textContent = String(item.key || "");
-          const meta = document.createElement("div");
-          meta.className = "history-meta";
-          const tSpan = document.createElement("span");
-          tSpan.textContent = String(item.time || "");
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "mini-copy";
-          btn.textContent = "Copy";
+        listEl.innerHTML = historyList.map((item, i) => `
+          <div class="history-item">
+            <span class="history-key">${item.key}</span>
+            <div class="history-meta">
+              <span>${item.time}</span>
+              <button type="button" class="mini-copy" data-idx="${i}">Copy</button>
+            </div>
+          </div>
+        `).join("");
+        listEl.querySelectorAll(".mini-copy").forEach((btn) => {
           btn.addEventListener("click", () => {
-            copyStr(String(item.key || ""));
-            btn.textContent = "Đã copy!";
-            setTimeout(() => (btn.textContent = "Copy"), 1200);
+            const idx = Number(btn.getAttribute("data-idx"));
+            if (historyList[idx]) {
+              copyStr(historyList[idx].key);
+              btn.textContent = "Đã copy!";
+              setTimeout(() => (btn.textContent = "Copy"), 1200);
+            }
           });
-          meta.appendChild(tSpan);
-          meta.appendChild(btn);
-          row.appendChild(kSpan);
-          row.appendChild(meta);
-          listEl.appendChild(row);
         });
       }
       renderHistory();
@@ -2082,29 +2069,7 @@
       renderMath();
       document.getElementById("t3Next").addEventListener("click", () => goStep(4));
 
-      // ---------- Tab 4: REAL Server Key API (Cloudflare Workers + KV + HMAC) ----------
-      // Nếu chạy trực tiếp trên Cloudflare Worker (same-origin) -> tự dùng ""
-      // Nếu host riêng tại lamhubgetkey.mooo.com -> đổi thành "https://<ten-worker>.workers.dev"
-      const KEY_API = window.__LAMHUB_KEY_API__ || (location.hostname.endsWith(".workers.dev") ? "" : "https://snowy-disk-4263.anlamnguyen2k12.workers.dev");
-      const TURNSTILE_SITE_KEY = window.__LAMHUB_TURNSTILE_KEY__ || "";
-      const API_ERR = {
-        session_invalid: "Phiên không hợp lệ. Hãy bấm Tạo Key Mới hoặc tải lại trang.",
-        session_expired: "Phiên đã hết hạn hoặc đã dùng rồi. Hãy tải lại trang.",
-        ip_mismatch: "Phiên không khớp IP/trình duyệt. Vui lòng tải lại trang.",
-        too_fast: "Bạn thao tác quá nhanh. Chờ thêm vài giây rồi thử lại.",
-        cooldown: "IP này vừa lấy key rồi. Vui lòng thử lại sau 10 phút.",
-        daily_limit: "IP này đã đạt giới hạn 3 key trong 24 giờ.",
-        rate_limited: "Bạn gửi yêu cầu quá liên tục. Vui lòng chờ ít phút.",
-        captcha_failed: "Xác minh Turnstile thất bại. Hãy làm lại.",
-        origin_denied: "Tên miền hiện tại chưa được cấp phép trên Worker.",
-        server_misconfigured: "Máy chủ chưa gắn KV KEYS hoặc secret SESSION_SECRET.",
-      };
-
-      let sessionToken = null;
-      let turnstileRequired = false;
-      let cfCaptchaToken = "";
-      let expireTimer = null;
-      let issuingKey = false;
+      // ---------- Tab 4: Progress + Final LAM GUARD + Key Generation ----------
       let tab4Started = false;
       let currentKey = "";
       const loadWrap = document.getElementById("loadWrap");
@@ -2113,117 +2078,27 @@
       const cap4Box = document.getElementById("cap4Box");
       const keyBox = document.getElementById("keyBox");
       const keyValue = document.getElementById("keyValue");
-      const keyExpiry = document.getElementById("keyExpiry");
-      const cfTurnstileWrap = document.getElementById("cfTurnstileWrap");
 
-      async function startServerSession() {
-        try {
-          const res = await fetch(KEY_API + "/api/start", { method: "POST" });
-          const data = await res.json();
-          if (!res.ok || !data.token) {
-            throw new Error(API_ERR[data.error] || data.error || "Không tạo được phiên");
-          }
-          sessionToken = data.token;
-          turnstileRequired = Boolean(data.turnstileRequired);
-          if (turnstileRequired && TURNSTILE_SITE_KEY && cfTurnstileWrap) {
-            cfTurnstileWrap.style.display = "flex";
-            if (!document.getElementById("cfTurnstileScript")) {
-              const s = document.createElement("script");
-              s.id = "cfTurnstileScript";
-              s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-              s.async = true;
-              s.defer = true;
-              s.onload = () => {
-                if (window.turnstile) {
-                  window.turnstile.render(cfTurnstileWrap, {
-                    sitekey: TURNSTILE_SITE_KEY,
-                    callback: (tok) => { cfCaptchaToken = tok; },
-                    "expired-callback": () => { cfCaptchaToken = ""; },
-                  });
-                }
-              };
-              document.head.appendChild(s);
-            }
-          }
-          return true;
-        } catch (err) {
-          showMsg("t1Msg", "⚠ Chưa kết nối được máy chủ key: " + err.message, "bad");
-          return false;
-        }
-      }
-      startServerSession();
-
-      function startKeyExpiryTimer(expiresMs) {
-        if (expireTimer) clearInterval(expireTimer);
-        if (!keyExpiry) return;
-        const tick = () => {
-          const left = Math.floor((expiresMs - Date.now()) / 1000);
-          if (left <= 0) {
-            clearInterval(expireTimer);
-            keyExpiry.textContent = "Key đã hết hạn — hãy lấy key mới.";
-            keyExpiry.style.color = "#fca5a5";
-            return;
-          }
-          const h = Math.floor(left / 3600);
-          const m = Math.floor((left % 3600) / 60);
-          const s = left % 60;
-          keyExpiry.style.color = "#6ee7b7";
-          keyExpiry.textContent = `⏳ Còn hiệu lực: ${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s (gắn 1 UserId)`;
-        };
-        tick();
-        expireTimer = setInterval(tick, 1000);
+      function genChunk(len) {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let out = "";
+        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
       }
 
-      async function revealKey() {
-        if (issuingKey) return;
-        if (!sessionToken) {
-          const okStart = await startServerSession();
-          if (!okStart) {
-            cap4Guard.reset();
-            showMsg("t4Msg", "Chưa có phiên hợp lệ từ máy chủ. Kiểm tra kết nối rồi thử lại.", "bad");
-            return;
-          }
-        }
-        if (turnstileRequired && !cfCaptchaToken) {
-          cap4Guard.reset();
-          showMsg("t4Msg", "Vui lòng tick xác minh Cloudflare Turnstile phía trên trước!", "bad");
-          return;
-        }
-        issuingKey = true;
-        showMsg("t4Msg", "Đang xin cấp key thật từ máy chủ Cloudflare...", "");
-        try {
-          const res = await fetch(KEY_API + "/api/issue", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ token: sessionToken, captchaToken: cfCaptchaToken }),
-          });
-          const data = await res.json();
-          if (!res.ok || !data.key) {
-            const baseMsg = API_ERR[data.error] || data.error || "Không cấp được key";
-            throw new Error(data.remain ? `${baseMsg} (còn ${data.remain}s)` : baseMsg);
-          }
-          currentKey = data.key;
-          sessionToken = null;
-          keyValue.textContent = currentKey;
-          cap4Box.style.display = "none";
-          if (cfTurnstileWrap) cfTurnstileWrap.style.display = "none";
-          keyBox.classList.add("show");
-          if (data.expires) startKeyExpiryTimer(Number(data.expires));
-          showMsg("t4Msg", "✦ Đã cấp key thật thành công (24h)! Copy dán vào LamHub v4.6 nhé.", "ok");
-          const now = new Date();
-          const ts = now.toLocaleTimeString("vi-VN", { hour12: false }) + " " + now.toLocaleDateString("vi-VN");
-          historyList.unshift({ key: currentKey, time: ts });
-          historyList = historyList.slice(0, 5);
-          saveHistory();
-          renderHistory();
-          playTone(880, 0.22);
-        } catch (err) {
-          cap4Guard.reset();
-          showMsg("t4Msg", "✗ " + err.message, "bad");
-          playTone(240, 0.16, "triangle");
-        } finally {
-          issuingKey = false;
-        }
+      function revealKey() {
+        currentKey = `LAMHUB-${genChunk(10)}-${genChunk(10)}`;
+        keyValue.textContent = currentKey;
+        cap4Box.style.display = "none";
+        keyBox.classList.add("show");
+        showMsg("t4Msg", "✦ Đã tạo key thành công! Sao chép và dán vào Key Gate nhé.", "ok");
+        const now = new Date();
+        const ts = now.toLocaleTimeString("vi-VN", { hour12: false }) + " " + now.toLocaleDateString("vi-VN");
+        historyList.unshift({ key: currentKey, time: ts });
+        historyList = historyList.slice(0, 5);
+        saveHistory();
+        renderHistory();
+        playTone(880, 0.22);
       }
 
       const cap4Guard = createLamGuard("cap4", () => {
@@ -2238,7 +2113,7 @@
         const tm = setInterval(() => {
           pct += 10;
           barFill.style.width = Math.min(pct, 100) + "%";
-          loadStatus.textContent = pct < 100 ? `Đang xác thực phiên HMAC (${pct}%)...` : "Sẵn sàng xác minh cuối!";
+          loadStatus.textContent = pct < 100 ? `Đang khởi tạo bảo mật (${pct}%)...` : "Sẵn sàng xác minh cuối!";
           if (pct >= 100) {
             clearInterval(tm);
             setTimeout(() => {
@@ -2293,11 +2168,6 @@
         cap4Guard.reset();
         tab4Started = false;
 
-        if (expireTimer) { clearInterval(expireTimer); expireTimer = null; }
-        if (keyExpiry) keyExpiry.textContent = "";
-        cfCaptchaToken = "";
-        sessionToken = null;
-        startServerSession();
         goStep(1);
         showMsg("t1Msg", "Đã đặt lại từ đầu! Hoàn thành đủ 4 bước để nhận key mới.", "");
       });
@@ -3100,9 +2970,154 @@
         const smoothMin = min + smoothSec / 60;
         const smoothHr = (hr % 12) + smoothMin / 60;
 
-        drawHand((smoothHr / 12) * Math.PI * 2, radius * 0.46, 14, 5.2, "rgba(255, 224, 120, 0.92)");
-        drawHand((smoothMin / 60) * Math.PI * 2, radius * 0.66, 18, 3.4, "rgba(255, 240, 178, 0.94)");
-        drawHand((smoothSec / 60) * Math.PI * 2, radius * 0.82, 24, 1.8, "rgba(255, 198, 64, 0.98)");
+        function drawFrostSwordHand(ang, len, backLen, bw, gemCore, gemLight) {
+          ctx.save();
+          ctx.rotate(ang);
+          ctx.beginPath();
+          ctx.moveTo(0, -len);
+          ctx.lineTo(bw * 0.72, -len * 0.87);
+          ctx.lineTo(bw * 0.62, -len * 0.74);
+          ctx.lineTo(bw * 0.96, -len * 0.68);
+          ctx.lineTo(bw * 0.88, -len * 0.56);
+          ctx.lineTo(bw * 1.08, -len * 0.48);
+          ctx.lineTo(bw * 0.92, -len * 0.36);
+          ctx.lineTo(bw * 1.04, -len * 0.22);
+          ctx.lineTo(bw * 0.66, -4);
+          ctx.lineTo(-bw * 0.66, -4);
+          ctx.lineTo(-bw * 1.04, -len * 0.22);
+          ctx.lineTo(-bw * 0.92, -len * 0.36);
+          ctx.lineTo(-bw * 1.08, -len * 0.48);
+          ctx.lineTo(-bw * 0.88, -len * 0.56);
+          ctx.lineTo(-bw * 0.96, -len * 0.68);
+          ctx.lineTo(-bw * 0.62, -len * 0.74);
+          ctx.lineTo(-bw * 0.72, -len * 0.87);
+          ctx.closePath();
+
+          const bGrad = ctx.createLinearGradient(-bw, 0, bw, 0);
+          bGrad.addColorStop(0, "#7dd3fc");
+          bGrad.addColorStop(0.28, "#e0f2fe");
+          bGrad.addColorStop(0.5, "#ffffff");
+          bGrad.addColorStop(0.72, "#bae6fd");
+          bGrad.addColorStop(1, "#38bdf8");
+          ctx.fillStyle = bGrad;
+          ctx.fill();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 1.25;
+          ctx.lineJoin = "round";
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(0, -len * 0.92);
+          ctx.lineTo(bw * 0.44, -len * 0.76);
+          ctx.lineTo(bw * 0.48, -len * 0.28);
+          ctx.lineTo(0, -len * 0.22);
+          ctx.lineTo(-bw * 0.48, -len * 0.28);
+          ctx.lineTo(-bw * 0.44, -len * 0.76);
+          ctx.closePath();
+          ctx.strokeStyle = "rgba(125, 211, 252, 0.85)";
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+
+          const dy = -len * 0.21;
+          const dr = bw * 0.46;
+          ctx.beginPath();
+          ctx.moveTo(0, dy - dr * 1.2);
+          ctx.lineTo(dr * 0.92, dy);
+          ctx.lineTo(0, dy + dr * 1.2);
+          ctx.lineTo(-dr * 0.92, dy);
+          ctx.closePath();
+          ctx.fillStyle = gemLight;
+          ctx.fill();
+          ctx.strokeStyle = gemCore;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          const gx = bw * 1.95;
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+            ctx.save();
+            ctx.rotate(a);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(bw * 0.42, -gx * 0.42);
+            ctx.lineTo(bw * 0.76, -gx * 0.56);
+            ctx.lineTo(bw * 0.30, -gx * 0.72);
+            ctx.lineTo(0, -gx);
+            ctx.lineTo(-bw * 0.30, -gx * 0.72);
+            ctx.lineTo(-bw * 0.76, -gx * 0.56);
+            ctx.lineTo(-bw * 0.42, -gx * 0.42);
+            ctx.closePath();
+            ctx.fillStyle = "#bae6fd";
+            ctx.fill();
+            ctx.strokeStyle = "#38bdf8";
+            ctx.lineWidth = 1.0;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(0, -gx * 0.62, Math.max(1.2, bw * 0.16), 0, Math.PI * 2);
+            ctx.fillStyle = gemCore;
+            ctx.fill();
+            ctx.restore();
+          }
+
+          const cr = bw * 0.58;
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const a = (k / 6) * Math.PI * 2;
+            const px = Math.cos(a) * cr;
+            const py = Math.sin(a) * cr;
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = gemCore;
+          ctx.fill();
+          ctx.strokeStyle = "#3b0764";
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-cr * 0.2, -cr * 0.2, cr * 0.28, 0, Math.PI * 2);
+          ctx.fillStyle = gemLight;
+          ctx.fill();
+
+          const hw = Math.max(2.6, bw * 0.42);
+          ctx.beginPath();
+          ctx.roundRect(-hw, bw * 0.6, hw * 2, backLen, 2);
+          ctx.fillStyle = "#bae6fd";
+          ctx.fill();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+
+          const pyCenter = bw * 0.6 + backLen + bw * 0.35;
+          const pr = bw * 0.85;
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const rad = i % 2 === 0 ? pr : pr * 0.62;
+            const a = (i / 8) * Math.PI * 2;
+            const px = Math.cos(a) * rad;
+            const py = pyCenter + Math.sin(a) * rad;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = "#bae6fd";
+          ctx.fill();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+
+          const sq = pr * 0.38;
+          ctx.fillStyle = gemLight;
+          ctx.strokeStyle = gemCore;
+          ctx.lineWidth = 0.9;
+          ctx.fillRect(-sq, pyCenter - sq, sq * 2, sq * 2);
+          ctx.strokeRect(-sq, pyCenter - sq, sq * 2, sq * 2);
+          ctx.restore();
+        }
+
+        drawFrostSwordHand((smoothHr / 12) * Math.PI * 2, radius * 0.48, 16, 8.2, "#c026d3", "#f5d0fe");
+        drawFrostSwordHand((smoothMin / 60) * Math.PI * 2, radius * 0.68, 18, 6.4, "#d946ef", "#fae8ff");
+        drawFrostSwordHand((smoothSec / 60) * Math.PI * 2, radius * 0.84, 22, 4.6, "#ec4899", "#fce7f3");
 
         // Smooth Saturn-Style Planetary Ring orbiting gently (brighter & faster on hover, zero jitter!)
         if (!liteMode && redShockSprite) {
